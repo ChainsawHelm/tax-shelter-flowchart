@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Cheat Sheet — Demo Examples</title>
+<style>
+  @page { size: auto; margin: 0.2in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 0.5in;
+  }
+
+  /* ============ HOW-TO SECTION ============ */
+  .how-to {
+    max-width: 680px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e0e0e0;
+  }
+  .how-to h1 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #111;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.5px;
+  }
+  .how-to .tagline {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .how-to h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #222;
+    margin-top: 1.2rem;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #111;
+    padding-bottom: 0.15rem;
+  }
+  .how-to ol, .how-to ul {
+    padding-left: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+  .how-to li {
+    font-size: 0.88rem;
+    color: #333;
+    line-height: 1.65;
+    margin-bottom: 0.25rem;
+  }
+  .how-to li strong { color: #000; }
+  .how-to .step-num {
+    display: inline-block;
+    width: 1.4rem;
+    height: 1.4rem;
+    background: #111;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 1.4rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-right: 0.3rem;
+  }
+  .how-to .tip-box {
+    background: #fffbeb;
+    border: 1.5px solid #e8d44d;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    margin: 0.6rem 0;
+    font-size: 0.85rem;
+    color: #5a4600;
+    line-height: 1.5;
+  }
+  .how-to .tip-box strong { color: #3d2900; }
+  .how-to .warn-box {
+    background: #fde8e8;
+    border: 1.5px solid #d88;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    margin: 0.6rem 0;
+    font-size: 0.85rem;
+    color: #600;
+    line-height: 1.5;
+  }
+  .how-to .legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    background: #f8f8f8;
+    border-radius: 6px;
+  }
+  .how-to .legend-item {
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .how-to .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+
+  /* ============ DEMO SECTION LABELS ============ */
+  .demo-label {
+    max-width: 680px;
+    width: 100%;
+    margin-top: 0.3in;
+    margin-bottom: -0.3in;
+  }
+  .demo-label h3 {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #111;
+    padding-bottom: 0.15rem;
+    display: inline-block;
+  }
+  .demo-label p {
+    font-size: 0.82rem;
+    color: #666;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  .card-label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: -0.35in;
+    margin-top: 0.1in;
+    font-weight: 700;
+  }
+
+  /* ============ CARD STYLES (same as production) ============ */
+  .foldable {
+    width: 3.375in;
+    height: 4.25in;
+    border: 2pt solid #000;
+    border-radius: 0.08in;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    page-break-inside: avoid;
+  }
+  .half {
+    width: 100%;
+    height: 2.125in;
+    padding: 0.04in 0.08in;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .half.blue { background: #edf2ff; color: #000; }
+  .half.blue-alt { background: #e0e8f5; color: #000; }
+  .half.warm { background: #fff8ef; color: #000; }
+  .half.warm-alt { background: #fef0e0; color: #000; }
+  .half.green { background: #edf7ed; color: #000; }
+  .half.green-alt { background: #dff0df; color: #000; }
+  .half.purple { background: #f3edff; color: #000; }
+  .half.purple-alt { background: #e8dffa; color: #000; }
+
+  .fold-line {
+    width: 100%;
+    height: 0;
+    border-top: 1.5pt dashed #999;
+    position: relative;
+  }
+  .fold-line::after {
+    content: '✂ fold';
+    position: absolute;
+    right: 0.05in;
+    top: -5pt;
+    font-size: 5pt;
+    color: #999;
+    font-weight: 600;
+    background: #eee;
+    padding: 0 0.03in;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.008in;
+    border-bottom: 1.5pt solid #000;
+    padding-bottom: 0.005in;
+  }
+  .card-title { font-size: 6.5pt; font-weight: 900; text-transform: uppercase; color: #000; }
+  .card-quarter { font-size: 6pt; font-weight: 800; color: #000; }
+
+  .card-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .notes-section { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-footer { font-size: 4.5pt; color: #333; text-align: right; margin-top: 0.002in; font-weight: 700; }
+
+  .divider { border: none; border-top: 0.5pt solid #aaa; margin: 0; }
+  .section-divider { border: none; border-top: 1.5pt solid #cc0000; margin: 0.008in 0; }
+  .highlight { color: #7a5200; font-weight: 900; }
+  .warn { color: #cc0000; font-weight: 900; }
+  .good { color: #006622; font-weight: 900; }
+
+  .daily-carry {
+    background: #d4edda;
+    border: 1.5pt solid #006622;
+    border-radius: 3px;
+    padding: 0.01in 0.04in;
+    margin-top: 0.003in;
+  }
+  .daily-carry-text { font-size: 5.5pt; color: #003311; font-weight: 800; line-height: 1.2; }
+
+  /* Matrix */
+  .matrix { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .matrix th, .matrix td {
+    padding: 0.007in 0.02in;
+    border-bottom: 0.5pt solid #ccc;
+    font-size: 6pt;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .matrix th {
+    background: #d0d9e8;
+    font-size: 5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #333;
+    padding: 0.01in 0.02in;
+  }
+  .matrix th.cat-col { width: 0.55in; }
+  .matrix th.card-col { width: 0.85in; }
+  .matrix th.rate-col { width: 0.28in; text-align: center; }
+  .matrix .cat { font-weight: 900; color: #000; text-transform: uppercase; font-size: 5.5pt; }
+  .matrix .c1 { color: #006622; font-weight: 800; font-size: 5.5pt; }
+  .matrix .c2 { color: #0050a0; font-weight: 700; font-size: 5.5pt; }
+  .matrix .rt { text-align: center; font-weight: 900; font-size: 5.5pt; }
+  .matrix .rt1 { color: #006622; }
+  .matrix .rt2 { color: #0050a0; }
+  .matrix tr.seasonal { background: #fff8e0; }
+  .matrix tr.seasonal .cat { color: #7a5200; }
+  .matrix tr.seasonal .c1 { color: #7a5200; }
+  .matrix tr.seasonal .rt1 { color: #7a5200; }
+  .matrix.green-header th { background: #c8e6c8; }
+  .matrix.purple-header th { background: #d8cef0; }
+
+  /* Card details */
+  .note-row { display: flex; gap: 0.03in; padding: 0.009in 0; }
+  .note-label { font-size: 6pt; font-weight: 900; color: #0050a0; width: 0.62in; flex-shrink: 0; }
+  .note-value { font-size: 6pt; color: #000; flex: 1; line-height: 1.25; font-weight: 700; }
+  .discover-note { background: #fff3cd; border: 1.5pt solid #7a5200; border-radius: 3px; padding: 0.015in 0.04in; }
+  .discover-note-text { font-size: 6pt; color: #3d2900; line-height: 1.25; font-weight: 800; }
+
+  /* Perks rows */
+  .tip-row { display: flex; gap: 0.03in; padding: 0.009in 0; align-items: baseline; }
+  .tip-sit { font-size: 6.5pt; font-weight: 900; color: #000; width: 0.7in; flex-shrink: 0; text-transform: uppercase; }
+  .tip-do { font-size: 6.5pt; color: #000; flex: 1; line-height: 1.25; font-weight: 700; }
+
+  /* Credits */
+  .credit-section-title { font-size: 6pt; font-weight: 900; color: #aa0055; text-transform: uppercase; margin-bottom: 0.001in; }
+  .credit-section-title.plat { color: #000; }
+  .freq-label { font-size: 5.5pt; font-weight: 900; color: #0050a0; text-transform: uppercase; margin-top: 0.002in; }
+  .credit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.001in 0.03in; }
+  .credit-grid.three-col { grid-template-columns: 1fr 1fr 1fr; gap: 0.001in 0.02in; }
+  .cr { font-size: 5.5pt; color: #000; line-height: 1.2; font-weight: 700; }
+  .credit-line { font-size: 5.5pt; color: #000; line-height: 1.2; font-weight: 700; }
+  .cr .amt, .credit-line .amt { color: #006622; font-weight: 900; }
+  .credit-divider { border: none; border-top: 1.5pt solid #aa0055; margin: 0.004in 0; }
+
+  .expires {
+    background: #f8d7da;
+    border: 1pt solid #cc0000;
+    border-radius: 2px;
+    padding: 0.01in 0.03in;
+    font-size: 5.5pt;
+    font-weight: 900;
+    color: #cc0000;
+    text-align: center;
+    margin-top: 0.003in;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; gap: 0.3in; }
+    .how-to, .demo-label, .card-label { display: none; }
+    .foldable { box-shadow: none; }
+    .fold-line::after { background: #fff; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ -->
+<!-- HOW-TO GUIDE                                                      -->
+<!-- ================================================================ -->
+<div class="how-to">
+  <h1>Credit Card Cheat Sheet Generator</h1>
+  <p class="tagline">
+    A wallet-sized, printable cheat sheet that tells you the <strong>best credit card to use for every purchase</strong>.
+    Fold it in half, and it's the exact size of a credit card — keep it in your wallet.
+  </p>
+
+  <h2>What Is This?</h2>
+  <ul>
+    <li>A <strong>ranked matrix</strong> showing your #1 and #2 best card for every spending category</li>
+    <li>A <strong>card details</strong> reference with earning rates, fees, and notes for every card you carry</li>
+    <li><strong>Situational perks</strong> — rental car insurance, purchase protection, international travel, trip cancellation</li>
+    <li><strong>Use-it-or-lose-it credits</strong> — monthly credits that expire if you don't use them</li>
+    <li><strong>Seasonal highlights</strong> — rotating 5% categories (like Discover and Chase Freedom) called out in yellow</li>
+  </ul>
+
+  <h2>How To Use It</h2>
+  <ol>
+    <li><span class="step-num">1</span> <strong>Pick your cards.</strong> List every credit card in your wallet — typically 3 to 7 cards.</li>
+    <li><span class="step-num">2</span> <strong>Look up each card's earning rates.</strong> Check your card's welcome email, issuer's website, or the back of the card itself.</li>
+    <li><span class="step-num">3</span> <strong>Rank them by category.</strong> For each spending type (dining, groceries, gas, travel, etc.), determine which card earns the most. That's your #1. The next-best is your #2 — your backup if #1 isn't accepted.</li>
+    <li><span class="step-num">4</span> <strong>Print at 100% scale.</strong> Each card is exactly 3.375" × 4.25" — when folded on the dashed line, it's credit-card-sized (3.375" × 2.125").</li>
+    <li><span class="step-num">5</span> <strong>Cut, fold, and laminate.</strong> A self-sealing laminating pouch works great. Keep it in your wallet.</li>
+    <li><span class="step-num">6</span> <strong>Update quarterly.</strong> Rotating categories change (Discover, Chase Freedom), and card issuers update credits. Reprint every 3 months.</li>
+  </ol>
+
+  <div class="tip-box">
+    <strong>Pro tip:</strong> Enable "Background graphics" in your browser's print dialog, or backgrounds will print white. In Chrome: Print → More settings → check "Background graphics."
+  </div>
+
+  <h2>Reading The Cards</h2>
+  <div class="legend">
+    <div class="legend-item"><span class="swatch" style="background:#006622;"></span> <strong>Green</strong> = #1 best / recommended</div>
+    <div class="legend-item"><span class="swatch" style="background:#0050a0;"></span> <strong>Blue</strong> = #2 runner-up</div>
+    <div class="legend-item"><span class="swatch" style="background:#7a5200;"></span> <strong>Gold</strong> = seasonal / rotating</div>
+    <div class="legend-item"><span class="swatch" style="background:#cc0000;"></span> <strong>Red</strong> = never use / warning</div>
+  </div>
+
+  <div class="warn-box">
+    <strong>Important:</strong> This tool is for personal reference only. Credit card terms change — always verify current rates with your card issuer. The examples below use publicly available card benefits as of Q2 2026.
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- DEMO 1: THE STARTER PACK (all no-fee cards)                      -->
+<!-- ================================================================ -->
+<div class="demo-label">
+  <h3>Demo 1 — The Starter Pack</h3>
+  <p>Five no-annual-fee cards. Great for someone just getting into credit card rewards.</p>
+  <p><strong>Cards:</strong> Chase Freedom Flex · Citi Double Cash · Discover It · Capital One SavorOne · Wells Fargo Active Cash</p>
+</div>
+
+<div class="card-label">Demo 1 — Card 1</div>
+<div class="foldable">
+  <div class="half blue">
+    <div class="card-header">
+      <div class="card-title">Best Card Per Purchase</div>
+      <div class="card-quarter">Q2 2026</div>
+    </div>
+    <div class="card-body">
+      <table class="matrix">
+        <tr>
+          <th class="cat-col">Category</th>
+          <th class="card-col">#1 Best</th>
+          <th class="rate-col">Rate</th>
+          <th class="card-col">#2 Next</th>
+          <th class="rate-col">Rate</th>
+        </tr>
+        <tr class="seasonal">
+          <td class="cat">Dining ⚡</td>
+          <td class="c1">Discover It</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">SavorOne</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr class="seasonal">
+          <td class="cat">Home Imp ⚡</td>
+          <td class="c1">Discover It</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">Citi DblCash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Groceries</td>
+          <td class="c1">SavorOne</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Citi DblCash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Streaming</td>
+          <td class="c1">SavorOne</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Freedom Flex</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr>
+          <td class="cat">Entertain.</td>
+          <td class="c1">SavorOne</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Citi DblCash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Dining</td>
+          <td class="c1">SavorOne</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Freedom Flex</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr>
+          <td class="cat">Drugstore</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Citi DblCash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Travel</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">Citi DblCash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Gas</td>
+          <td class="c1">Citi DblCash</td>
+          <td class="rt rt1">2%</td>
+          <td class="c2">WF Active Cash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Catch-All</td>
+          <td class="c1">Citi DblCash</td>
+          <td class="rt rt1">2%</td>
+          <td class="c2">WF Active Cash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+      </table>
+      <div class="daily-carry">
+        <div class="daily-carry-text">⚡ Q2 seasonal (Apr–Jun, $1,500 cap) · DEFAULT: Citi DblCash 2% everywhere</div>
+      </div>
+    </div>
+    <div class="card-footer">All cards $0 annual fee · Expires Jun 30 — update Jul 2026</div>
+  </div>
+
+  <div class="fold-line"></div>
+
+  <div class="half blue-alt">
+    <div class="card-header">
+      <div class="card-title">Card Details</div>
+      <div class="card-quarter">Q2 2026</div>
+    </div>
+    <div class="notes-section">
+      <div class="note-row">
+        <div class="note-label">Freedom Flex</div>
+        <div class="note-value">5% rotating Q · 5% Chase Travel · 3% dine/drug · 1% else · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Citi DblCash</div>
+        <div class="note-value">2% flat (1% buy + 1% pay) · <span class="warn">3% FTF</span> · No protections · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Discover It</div>
+        <div class="note-value">5% rotating Q ($1,500 cap) · 1% else · 1st yr match doubles all CB · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">SavorOne</div>
+        <div class="note-value">3% dine/entertain/groc/stream · 1% else · No FTF · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">WF Active</div>
+        <div class="note-value">2% flat · Cell phone prot. $600 · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="discover-note">
+        <div class="discover-note-text">DISCOVER Q2: 5% Restaurants + Home Improvement (Apr–Jun ≤$1,500) · discover.com/activate</div>
+      </div>
+    </div>
+    <div class="card-footer">Chase pts = 1¢ flat (no travel portal bonus without Sapphire) · Discover: no FTF, limited intl.</div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- DEMO 2: THE TRAVEL MAXIMIZER                                      -->
+<!-- ================================================================ -->
+<div class="demo-label">
+  <h3>Demo 2 — The Travel Maximizer</h3>
+  <p>Premium travel cards with high annual fees but massive perks. For frequent travelers.</p>
+  <p><strong>Cards:</strong> Chase Sapphire Reserve · Amex Gold · Capital One Venture X · Chase Freedom Flex · Discover It</p>
+</div>
+
+<div class="card-label">Demo 2 — Card 1</div>
+<div class="foldable">
+  <div class="half green">
+    <div class="card-header">
+      <div class="card-title">Best Card Per Purchase</div>
+      <div class="card-quarter">Q2 2026</div>
+    </div>
+    <div class="card-body">
+      <table class="matrix green-header">
+        <tr>
+          <th class="cat-col">Category</th>
+          <th class="card-col">#1 Best</th>
+          <th class="rate-col">Rate</th>
+          <th class="card-col">#2 Next</th>
+          <th class="rate-col">Rate</th>
+        </tr>
+        <tr class="seasonal">
+          <td class="cat">Dining ⚡</td>
+          <td class="c1">Discover It</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">Amex Gold</td>
+          <td class="rt rt2">4×</td>
+        </tr>
+        <tr class="seasonal">
+          <td class="cat">Home Imp ⚡</td>
+          <td class="c1">Discover It</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">Venture X</td>
+          <td class="rt rt2">2×</td>
+        </tr>
+        <tr>
+          <td class="cat">Groceries</td>
+          <td class="c1">Amex Gold</td>
+          <td class="rt rt1">4×</td>
+          <td class="c2">Freedom Flex</td>
+          <td class="rt rt2">1×</td>
+        </tr>
+        <tr>
+          <td class="cat">Dining</td>
+          <td class="c1">Amex Gold</td>
+          <td class="rt rt1">4×</td>
+          <td class="c2">CSR</td>
+          <td class="rt rt2">3×</td>
+        </tr>
+        <tr>
+          <td class="cat">Flights</td>
+          <td class="c1">CSR</td>
+          <td class="rt rt1">5–10×</td>
+          <td class="c2">Amex Gold</td>
+          <td class="rt rt2">3×</td>
+        </tr>
+        <tr>
+          <td class="cat">Hotels</td>
+          <td class="c1">Venture X</td>
+          <td class="rt rt1">10×</td>
+          <td class="c2">CSR</td>
+          <td class="rt rt2">3–10×</td>
+        </tr>
+        <tr>
+          <td class="cat">Car Rental</td>
+          <td class="c1">Venture X</td>
+          <td class="rt rt1">10×</td>
+          <td class="c2">CSR</td>
+          <td class="rt rt2">3×</td>
+        </tr>
+        <tr>
+          <td class="cat">Streaming</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Venture X</td>
+          <td class="rt rt2">2×</td>
+        </tr>
+        <tr>
+          <td class="cat">Drugstore</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">Venture X</td>
+          <td class="rt rt2">2×</td>
+        </tr>
+        <tr>
+          <td class="cat">Catch-All</td>
+          <td class="c1">Venture X</td>
+          <td class="rt rt1">2×</td>
+          <td class="c2">CSR</td>
+          <td class="rt rt2">1×</td>
+        </tr>
+      </table>
+      <div class="daily-carry">
+        <div class="daily-carry-text">⚡ Q2 seasonal · DEFAULT: Venture X 2× everything · Rental cars → CSR (PRIMARY ins.)</div>
+      </div>
+    </div>
+    <div class="card-footer">CSR/Venture X portal rates are via their travel portals · Expires Jun 30 — update Jul 2026</div>
+  </div>
+
+  <div class="fold-line"></div>
+
+  <div class="half green-alt">
+    <div class="card-header">
+      <div class="card-title">Card Details</div>
+      <div class="card-quarter">Q2 2026</div>
+    </div>
+    <div class="notes-section">
+      <div class="note-row">
+        <div class="note-label">CSR</div>
+        <div class="note-value">10× Chase Travel · 3× dine/travel · 1× else · $300 travel credit · $550/yr</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Amex Gold</div>
+        <div class="note-value">4× dine/groc · 3× flights · $10/mo Uber · $10/mo dining · $325/yr</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Venture X</div>
+        <div class="note-value">10× hotel+car (portal) · 5× flights (portal) · 2× else · $300 travel credit · $395/yr</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Freedom Flex</div>
+        <div class="note-value">5% rotating Q · 3% dine/drug/stream · 1% else · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Discover It</div>
+        <div class="note-value">5% rotating Q ($1,500 cap) · 1% else · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="discover-note">
+        <div class="discover-note-text">DISCOVER Q2: 5% Restaurants + Home Improvement (Apr–Jun ≤$1,500) · CSR: Priority Pass lounge access</div>
+      </div>
+    </div>
+    <div class="card-footer">Transfer Chase/Cap1 pts to airlines for max value · Amex pts → airline partners</div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- DEMO 3: THE CASH BACK KING                                        -->
+<!-- ================================================================ -->
+<div class="demo-label">
+  <h3>Demo 3 — The Cash Back King</h3>
+  <p>Maximum cash back in every category. One small annual fee, rest are free.</p>
+  <p><strong>Cards:</strong> Blue Cash Preferred · Citi Custom Cash · Chase Freedom Flex · Wells Fargo Active Cash · Capital One SavorOne</p>
+</div>
+
+<div class="card-label">Demo 3 — Card 1</div>
+<div class="foldable">
+  <div class="half purple">
+    <div class="card-header">
+      <div class="card-title">Best Card Per Purchase</div>
+      <div class="card-quarter">Q2 2026</div>
+    </div>
+    <div class="card-body">
+      <table class="matrix purple-header">
+        <tr>
+          <th class="cat-col">Category</th>
+          <th class="card-col">#1 Best</th>
+          <th class="rate-col">Rate</th>
+          <th class="card-col">#2 Next</th>
+          <th class="rate-col">Rate</th>
+        </tr>
+        <tr>
+          <td class="cat">Groceries</td>
+          <td class="c1">Blue Cash Pref</td>
+          <td class="rt rt1">6%</td>
+          <td class="c2">SavorOne</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr>
+          <td class="cat">Streaming</td>
+          <td class="c1">Blue Cash Pref</td>
+          <td class="rt rt1">6%</td>
+          <td class="c2">SavorOne</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr>
+          <td class="cat">Dining</td>
+          <td class="c1">Custom Cash</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">SavorOne</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr>
+          <td class="cat">Gas</td>
+          <td class="c1">Custom Cash</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">Blue Cash Pref</td>
+          <td class="rt rt2">3%</td>
+        </tr>
+        <tr>
+          <td class="cat">Transit</td>
+          <td class="c1">Blue Cash Pref</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">WF Active Cash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Entertain.</td>
+          <td class="c1">SavorOne</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">WF Active Cash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Drugstore</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">3%</td>
+          <td class="c2">WF Active Cash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr class="seasonal">
+          <td class="cat">Dining ⚡</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">Custom Cash</td>
+          <td class="rt rt2">5%</td>
+        </tr>
+        <tr>
+          <td class="cat">Travel</td>
+          <td class="c1">Freedom Flex</td>
+          <td class="rt rt1">5%</td>
+          <td class="c2">WF Active Cash</td>
+          <td class="rt rt2">2%</td>
+        </tr>
+        <tr>
+          <td class="cat">Catch-All</td>
+          <td class="c1">WF Active Cash</td>
+          <td class="rt rt1">2%</td>
+          <td class="c2">SavorOne</td>
+          <td class="rt rt2">1%</td>
+        </tr>
+      </table>
+      <div class="daily-carry">
+        <div class="daily-carry-text">⚡ Q2 Freedom Flex rotating · DEFAULT: WF Active Cash 2% · Custom Cash: use for ONE top category only</div>
+      </div>
+    </div>
+    <div class="card-footer">Blue Cash Pref grocery 6% cap: $6,000/yr · Custom Cash 5% cap: $500/mo · Update Jul 2026</div>
+  </div>
+
+  <div class="fold-line"></div>
+
+  <div class="half purple-alt">
+    <div class="card-header">
+      <div class="card-title">Card Details</div>
+      <div class="card-quarter">Q2 2026</div>
+    </div>
+    <div class="notes-section">
+      <div class="note-row">
+        <div class="note-label">Blue Cash Prf</div>
+        <div class="note-value">6% groc ($6k cap) · 6% streaming · 3% gas/transit · 1% else · $95/yr</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Custom Cash</div>
+        <div class="note-value">5% top spend category ($500/mo cap, auto-selected) · 1% else · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">Freedom Flex</div>
+        <div class="note-value">5% rotating Q · 5% Chase Travel · 3% dine/drug · 1% else · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">WF Active</div>
+        <div class="note-value">2% flat · Cell phone prot. $600 · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="note-row">
+        <div class="note-label">SavorOne</div>
+        <div class="note-value">3% dine/entertain/groc/stream · No FTF · Ext. warranty · $0</div>
+      </div>
+      <hr class="divider">
+      <div class="discover-note">
+        <div class="discover-note-text">CUSTOM CASH TIP: Only put ONE category on this card — it auto-picks your highest. Use it for dining OR gas, never both.</div>
+      </div>
+    </div>
+    <div class="card-footer">Only Blue Cash Preferred has an annual fee ($95) — all others $0</div>
+  </div>
+</div>
+
+</body>
+</html>
