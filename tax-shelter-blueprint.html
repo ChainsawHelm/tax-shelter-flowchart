@@ -485,6 +485,40 @@ body {
 .sources li { margin-bottom: 0.2rem; }
 .sources li::before { content: '- '; color: var(--text-dim); }
 
+/* Checkbox */
+.strategy-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-dim);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  position: relative;
+  top: 1px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.strategy-check:checked {
+  background: var(--money);
+  border-color: var(--money);
+}
+.strategy-check:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -1px;
+  left: 2px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #000;
+}
+.strategy summary {
+  display: flex;
+  align-items: center;
+}
+
 /* ═══ PRINT ═══ */
 @media print {
   body { background: #fff; color: #111; font-size: 9pt; }
@@ -530,7 +564,43 @@ body {
   <p class="subtitle">8 Tiers &middot; 50+ Strategies &middot; Every Penny Accounted For</p>
 </header>
 
-<div class="disclaimer">This is education, not tax advice. Consult a CPA or tax attorney before implementing any strategy.</div>
+<div class="disclaimer" style="font-size:1.1rem; font-weight:900; text-align:center; text-transform:uppercase; letter-spacing:1px;">
+  We are not financial advisors, CPAs, or tax attorneys. We do not recommend any specific tax strategy.<br>
+  <span style="font-size:0.85rem; font-weight:600; text-transform:none; letter-spacing:0;">This is education only — consult a licensed tax professional before implementing any strategy. Tax laws change frequently.</span>
+</div>
+
+<!-- ═══════════ HOW-TO ═══════════ -->
+<div style="max-width:780px; margin:0 auto 2rem; padding:1.5rem 2rem; background:var(--bg-card); border:1px solid var(--border); border-radius:12px;">
+  <h2 style="font-family:'Anton',sans-serif; font-size:1.4rem; color:var(--text); margin-bottom:0.5rem;">How To Use This Blueprint</h2>
+  <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:1rem;">
+    This is an interactive checklist. Work through the tiers from top to bottom — each tier builds on the previous one.
+    <strong style="color:var(--text);">Check off each strategy as you implement it.</strong> Your progress is saved automatically in your browser.
+  </p>
+  <ol style="color:var(--text-muted); font-size:0.88rem; line-height:1.8; padding-left:1.3rem; margin-bottom:1rem;">
+    <li><strong style="color:var(--t1);">Start with Tier 1</strong> — these are available to every W-2 employee and should be done first</li>
+    <li><strong style="color:var(--text);">Click the checkbox</strong> next to each strategy as you set it up or confirm it's active</li>
+    <li><strong style="color:var(--text);">Click any strategy title</strong> to expand details, dollar amounts, and examples</li>
+    <li><strong style="color:var(--text);">Move to higher tiers</strong> only after completing the ones below — they build on each other</li>
+    <li><strong style="color:var(--text);">Consult a CPA</strong> before implementing anything in Tier 3 and above</li>
+  </ol>
+
+  <div style="background:rgba(88,166,255,0.08); border:1px solid rgba(88,166,255,0.3); border-radius:8px; padding:0.8rem 1rem; margin-bottom:1rem;">
+    <strong style="color:var(--t1); font-size:0.85rem;">Built with Claude Code</strong>
+    <span style="color:var(--text-muted); font-size:0.85rem;"> — Anthropic's AI coding agent. Fully customizable with any AI assistant.</span>
+  </div>
+
+  <details style="margin-bottom:0;">
+    <summary style="cursor:pointer; color:var(--t1); font-size:0.85rem; font-weight:700;">Customize with AI — Click to expand</summary>
+    <div style="padding-top:0.8rem; color:var(--text-muted); font-size:0.85rem; line-height:1.7;">
+      <strong style="color:var(--text);">Option A — Claude Code:</strong> Run <code style="background:var(--code-bg); padding:0.15rem 0.4rem; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:0.8rem;">claude</code> in this folder and say <em>"Update the tax blueprint for my situation: [describe your income, filing status, state]"</em><br>
+      <strong style="color:var(--text);">Option B — Any AI Chat:</strong> Copy the HTML source, paste into ChatGPT/Gemini/Copilot, and say <em>"Customize this for a [your situation]. Remove strategies that don't apply to me."</em><br>
+      <strong style="color:var(--text);">Option C — AI-enabled IDE:</strong> Open this file in Cursor/VS Code + Copilot and use inline AI to edit.
+      <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:rgba(248,81,73,0.08); border:1px solid rgba(248,81,73,0.3); border-radius:6px; color:var(--warn); font-size:0.82rem;">
+        <strong>Important:</strong> AI can help you understand and organize strategies, but CANNOT replace professional tax advice. Always verify with a CPA.
+      </div>
+    </div>
+  </details>
+</div>
 
 <!-- ═══════════ CONTENT ═══════════ -->
 <div class="content">
@@ -549,7 +619,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">🏦</span> 401(k) / 403(b) / 457(b)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏦</span> 401(k) / 403(b) / 457(b)</span></summary>
     <div class="strategy-body">
       <strong>Max contribution:</strong> <span class="m">$23,500/yr</span> (2025). Catch-up if 50+: <span class="m">+$7,500</span> = <span class="m">$31,000</span>. New "super catch-up" ages 60-63: <span class="m">+$11,250</span> = <span class="m">$34,750</span>.<br><br>
       Every dollar is <strong>pre-tax</strong> — directly reduces your taxable income. If your employer matches, that's free money on top.<br><br>
@@ -562,7 +632,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏥</span> Health Savings Account (HSA)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏥</span> Health Savings Account (HSA)</span></summary>
     <div class="strategy-body">
       <span class="irc">IRC §223</span> The <strong>single best tax vehicle in the US tax code</strong>. Triple tax-free:<br>
       1. Tax-deductible going in<br>
@@ -578,7 +648,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">📈</span> Traditional & Roth IRA</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">📈</span> Traditional & Roth IRA</span></summary>
     <div class="strategy-body">
       <span class="irc">IRC §219 / §408A</span> <strong>Limit:</strong> <span class="m">$7,000/yr</span> (<span class="m">$8,000</span> if 50+).<br><br>
       <strong>Traditional IRA:</strong> Tax deduction now, pay taxes on withdrawal. Best if you expect lower taxes in retirement.<br>
@@ -588,7 +658,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🔄</span> Mega Backdoor Roth</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🔄</span> Mega Backdoor Roth</span></summary>
     <div class="strategy-body">
       <span class="irc">IRC §402(c)</span> Total 401(k) limit (employee + employer + after-tax): <span class="m">$72,000</span> (2026).<br><br>
       After maxing your regular 401(k) deferrals ($23,500) and counting employer match, you can contribute the remainder as <strong>after-tax</strong> contributions and immediately convert to Roth. That's up to <span class="m">~$47,500 extra into Roth</span> annually.<br><br>
@@ -615,7 +685,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">📄</span> Form a Single-Member LLC</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">📄</span> Form a Single-Member LLC</span></summary>
     <div class="strategy-body">
       An LLC gives you <strong>liability protection</strong> (separates personal assets from business debts). Cost: $50-$500 depending on state.<br><br>
       Tax-wise, a single-member LLC is "disregarded" — files on <strong>Schedule C</strong>, same as a sole proprietorship. Simple and powerful.
@@ -623,7 +693,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">✂️</span> Business Expense Deductions</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">✂️</span> Business Expense Deductions</span></summary>
     <div class="strategy-body">
       Everything <strong>ordinary and necessary</strong> for your business reduces your taxable income:
       <div class="ded-grid">
@@ -644,7 +714,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏦</span> Solo 401(k)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏦</span> Solo 401(k)</span></summary>
     <div class="strategy-body">
       <span class="irc">IRC §401(k)</span> As both employer AND employee, you can contribute up to <span class="m">$69,000/yr</span>.<br><br>
       <strong>Employee portion:</strong> $23,500 (shared with W-2 employer's plan).<br>
@@ -654,7 +724,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏢</span> S-Corp Election — Save 15.3% SE Tax</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏢</span> S-Corp Election — Save 15.3% SE Tax</span></summary>
     <div class="strategy-body">
       <span class="irc">Form 2553</span> When side income exceeds ~<span class="m">$50k/yr</span>, elect S-Corp taxation:<br><br>
       1. Pay yourself a <strong>"reasonable salary"</strong> (subject to FICA 15.3%)<br>
@@ -674,7 +744,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">📊</span> QBI Deduction — 20% Off Business Income</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">📊</span> QBI Deduction — 20% Off Business Income</span></summary>
     <div class="strategy-body">
       <span class="irc">§199A</span> Deduct <strong>20%</strong> of qualified business income from pass-through entities (S-Corps, LLCs, sole props). Now <strong>permanent</strong> per OBBBA.<br><br>
       <strong>2026 phase-out:</strong> Starts at ~<span class="m">$200k</span> single / <span class="m">$400k</span> MFJ. Full phase-out at <span class="m">$275k</span> / <span class="m">$550k</span>.<br><br>
@@ -687,7 +757,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏡</span> Augusta Rule</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏡</span> Augusta Rule</span></summary>
     <div class="strategy-body">
       <span class="irc">§280A(g)</span> Rent your <strong>personal home</strong> to your own business for up to <strong>14 days/year</strong>.<br><br>
       <strong>You:</strong> The rental income is completely <strong>tax-free</strong> (not reported).<br>
@@ -702,7 +772,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">👨‍👧‍👦</span> Hire Your Kids (Under 18)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">👨‍👧‍👦</span> Hire Your Kids (Under 18)</span></summary>
     <div class="strategy-body">
       Pay each child up to <span class="m">$14,600</span> (standard deduction) — they pay <strong>$0 income tax</strong>.<br><br>
       If your business is a sole prop or single-member LLC (NOT S-Corp): also <strong>no payroll taxes</strong> for kids under 18. <span class="irc">FICA §3121(b)(3)(A)</span><br><br>
@@ -726,7 +796,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">🏠</span> Depreciation — The Paper Loss</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏠</span> Depreciation — The Paper Loss</span></summary>
     <div class="strategy-body">
       <span class="irc">§168</span> The IRS lets you deduct the building's value over <strong>27.5 years</strong> (residential) or <strong>39 years</strong> (commercial), even while the property <strong>appreciates</strong> in real market value. This is a "paper loss" — you deduct money you didn't spend.
       <div class="example-box">
@@ -738,7 +808,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">⚡</span> Cost Segregation + Bonus Depreciation</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">⚡</span> Cost Segregation + Bonus Depreciation</span></summary>
     <div class="strategy-body">
       A <strong>cost segregation study</strong> reclassifies 25-30% of a property into 5, 7, or 15-year assets (appliances, flooring, landscaping, etc.) instead of 27.5 years.<br><br>
       <strong>100% bonus depreciation RESTORED</strong> by OBBBA for assets acquired after Jan 19, 2025. The previous phase-down (80% → 60% → 40% → 20% → 0%) has been eliminated.<br><br>
@@ -752,7 +822,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏨</span> Short-Term Rental (STR) Loophole</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏨</span> Short-Term Rental (STR) Loophole</span></summary>
     <div class="strategy-body">
       <span class="irc">IRC §469</span> This is NOT a gray area — it's built into the tax code.<br><br>
       <strong>How it works:</strong> Rental properties with average guest stays of <strong>7 days or fewer</strong> are classified as <strong>non-passive</strong> when the owner <strong>materially participates</strong> (100+ hours/year).<br><br>
@@ -766,7 +836,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏗️</span> REPS — Real Estate Professional Status</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏗️</span> REPS — Real Estate Professional Status</span></summary>
     <div class="strategy-body">
       <span class="irc">§469(c)(7)</span> If you or your spouse spend <strong>750+ hours/year</strong> in real estate activities AND more time in RE than any other job:<br><br>
       <strong>ALL rental losses offset your W-2 income.</strong> This is the "cheat code" for high-earning couples — one spouse qualifies as REPS while the other keeps the day job.<br><br>
@@ -775,7 +845,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🔄</span> 1031 Exchange — Defer Gains Forever</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🔄</span> 1031 Exchange — Defer Gains Forever</span></summary>
     <div class="strategy-body">
       <span class="irc">§1031</span> Sell a rental property → reinvest proceeds into a new rental → <strong>defer ALL capital gains taxes</strong>. No limit on how many times you can do this.<br><br>
       <strong>At death:</strong> Heirs receive a <strong>stepped-up cost basis</strong>. All accumulated gains are <strong>never taxed</strong>. This is how generational real estate wealth is built.<br><br>
@@ -784,7 +854,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏙️</span> Opportunity Zones</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏙️</span> Opportunity Zones</span></summary>
     <div class="strategy-body">
       <span class="irc">§1400Z</span> Invest capital gains into a Qualified Opportunity Fund within <strong>180 days</strong> of the gain event:<br><br>
       1. <strong>Defer</strong> the original capital gain until 2026<br>
@@ -795,7 +865,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏡</span> Primary Residence Exclusion</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏡</span> Primary Residence Exclusion</span></summary>
     <div class="strategy-body">
       <span class="irc">§121</span> Exclude up to <span class="m">$250,000</span> single / <span class="m">$500,000</span> married of capital gains on the sale of your primary residence. Must have lived there 2 of the last 5 years. Can use this every 2 years.
     </div>
@@ -816,7 +886,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">🚪</span> Backdoor Roth IRA</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🚪</span> Backdoor Roth IRA</span></summary>
     <div class="strategy-body">
       For high earners above Roth income limits:<br><br>
       1. Contribute <span class="m">$7,000</span> to a <strong>Traditional IRA</strong> (non-deductible)<br>
@@ -827,7 +897,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏛️</span> Defined Benefit / Cash Balance Plan</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏛️</span> Defined Benefit / Cash Balance Plan</span></summary>
     <div class="strategy-body">
       The <strong>most powerful retirement shelter</strong> for business owners. Annual contributions range from <span class="m">$100,000 to $400,000+</span> depending on age.<br><br>
       <strong>2026 limits:</strong> Annual benefit up to <span class="m">$290,000/yr</span> in retirement. Lifetime contributions up to <span class="m">~$3.7M</span>. Compensation cap: <span class="m">$360,000</span>.<br><br>
@@ -841,7 +911,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🔓</span> Self-Directed IRA (SDIRA)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🔓</span> Self-Directed IRA (SDIRA)</span></summary>
     <div class="strategy-body">
       Invest IRA funds in <strong>real estate, private equity, crypto, precious metals, private loans</strong> — not just stocks and bonds.<br><br>
       <strong>Checkbook IRA LLC:</strong> Your SDIRA owns 100% of an LLC. You manage the LLC's checkbook directly — no custodian approval delays. Write checks to buy assets instantly.<br><br>
@@ -851,7 +921,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🪜</span> Roth Conversion Ladder (FIRE Strategy)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🪜</span> Roth Conversion Ladder (FIRE Strategy)</span></summary>
     <div class="strategy-body">
       For early retirees who want to access retirement funds before 59½:<br><br>
       1. Retire with large Traditional IRA/401(k) balance<br>
@@ -867,7 +937,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🦄</span> Peter Thiel's Roth Strategy</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🦄</span> Peter Thiel's Roth Strategy</span></summary>
     <div class="strategy-body">
       PayPal co-founder Peter Thiel bought <strong>1.7 million shares</strong> of his startup at <span class="m">$0.001/share</span> inside a Roth IRA. Total cost: <span class="m">$1,700</span>.<br><br>
       Those shares grew into <span class="m">$5 billion</span> — all inside a Roth IRA, meaning <strong>100% tax-free</strong>.<br><br>
@@ -895,7 +965,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">🏗️</span> QSBS — $15 Million Tax-Free</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏗️</span> QSBS — $15 Million Tax-Free</span></summary>
     <div class="strategy-body">
       <span class="irc">§1202</span> C-Corporation stock held 5+ years: exclude up to <span class="m">$15 million</span> in capital gains (OBBBA increased from $10M). Or 10× your adjusted basis — whichever is greater.<br><br>
       <strong>OBBBA changes (July 2025):</strong><br>
@@ -911,7 +981,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏢</span> C-Corp — 21% Flat Rate</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏢</span> C-Corp — 21% Flat Rate</span></summary>
     <div class="strategy-body">
       When business profits exceed personal tax brackets (32-37%), a C-Corp's flat <span class="m">21%</span> rate becomes attractive.<br><br>
       <strong>Accumulated earnings:</strong> Retain and reinvest profits inside the C-Corp at 21%. Only pay personal tax when you take money out as salary or dividends.<br><br>
@@ -921,7 +991,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏗️</span> Entity Stacking</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏗️</span> Entity Stacking</span></summary>
     <div class="strategy-body">
       How wealthy business owners structure multiple entities:<br><br>
       <strong>Operating LLC</strong> → does the actual business work<br>
@@ -932,7 +1002,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🛡️</span> Captive Insurance</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🛡️</span> Captive Insurance</span></summary>
     <div class="strategy-body">
       <span class="irc">§831(b)</span> Create your own insurance company. Your operating business pays premiums (deductible). The captive pays tax only on <strong>investment income</strong>, not on premiums received.<br><br>
       <strong>Premium limit:</strong> <span class="m">$2.85M/yr</span> (2025, inflation-adjusted).<br><br>
@@ -945,7 +1015,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">💰</span> S-Corp + Cash Balance + 401(k) Combo</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">💰</span> S-Corp + Cash Balance + 401(k) Combo</span></summary>
     <div class="strategy-body">
       The ultimate business owner tax shelter stack:<br><br>
       1. <strong>S-Corp:</strong> Pay reasonable salary → save SE tax on distributions<br>
@@ -975,7 +1045,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">🎯</span> GRAT — Grantor Retained Annuity Trust</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🎯</span> GRAT — Grantor Retained Annuity Trust</span></summary>
     <div class="strategy-body">
       <span class="irc">§2702</span> Transfer appreciating assets to a trust. Receive annuity payments back over a set term (typically 2-10 years).<br><br>
       If assets grow faster than the IRS §7520 assumed interest rate, the <strong>excess passes to heirs gift and estate tax-free</strong>.<br><br>
@@ -989,7 +1059,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🔧</span> IDGT — Intentionally Defective Grantor Trust</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🔧</span> IDGT — Intentionally Defective Grantor Trust</span></summary>
     <div class="strategy-body">
       <span class="irc">Rev. Rul. 85-13</span> An irrevocable trust that's "defective" on purpose: income is taxed to the grantor (you), but assets are <strong>excluded from your estate</strong>.<br><br>
       <strong>Benefits:</strong><br>
@@ -1001,7 +1071,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏰</span> Dynasty Trust</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏰</span> Dynasty Trust</span></summary>
     <div class="strategy-body">
       Leverage the GST (Generation-Skipping Transfer) exemption to create a trust that lasts for <strong>hundreds of years</strong> — or forever.<br><br>
       <strong>Best states:</strong> Nevada, South Dakota, Alaska — no state income tax on trust income AND no rule against perpetuities (trusts can last forever).<br><br>
@@ -1010,7 +1080,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏢</span> Family Limited Partnership (FLP)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏢</span> Family Limited Partnership (FLP)</span></summary>
     <div class="strategy-body">
       Transfer business or investment assets to an FLP, then gift <strong>limited partnership interests</strong> to family members.<br><br>
       <strong>Valuation discounts:</strong><br>
@@ -1026,7 +1096,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">💎</span> Estate & Gift Tax Exemption</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">💎</span> Estate & Gift Tax Exemption</span></summary>
     <div class="strategy-body">
       <strong>OBBBA made the increased exemption permanent:</strong><br><br>
       &bull; Lifetime exemption: <span class="m">$15M per person</span> / <span class="m">$30M married</span> (2026, inflation-adjusted)<br>
@@ -1038,7 +1108,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">💝</span> Charitable Trusts (CRT / CLT)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">💝</span> Charitable Trusts (CRT / CLT)</span></summary>
     <div class="strategy-body">
       <strong>Charitable Remainder Trust (CRT/CRUT):</strong> <span class="irc">§664</span><br>
       You get an income stream (5-50% of trust value annually). Remainder goes to charity. Partial income tax deduction upfront. <strong>Sell appreciated assets inside the CRT = no capital gains on the sale.</strong><br><br>
@@ -1064,7 +1134,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">💀</span> Buy, Borrow, Die</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">💀</span> Buy, Borrow, Die</span></summary>
     <div class="strategy-body">
       The three-step strategy that lets billionaires live lavishly while paying almost nothing in taxes:<br><br>
       <strong>1. BUY:</strong> Accumulate appreciating assets (stocks, real estate, art). Never sell. Unrealized gains are NOT taxed.<br><br>
@@ -1084,7 +1154,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🛡️</span> Private Placement Life Insurance (PPLI)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🛡️</span> Private Placement Life Insurance (PPLI)</span></summary>
     <div class="strategy-body">
       Put hedge fund, private equity, or alternative investments inside a <strong>life insurance wrapper</strong>. The investment grows <strong>tax-free forever</strong>.<br><br>
       &bull; <strong>No income tax</strong> on investment gains inside the policy<br>
@@ -1097,7 +1167,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏛️</span> Private Foundation</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏛️</span> Private Foundation</span></summary>
     <div class="strategy-body">
       Create your own charitable foundation. Income tax deduction on contributions: <span class="m">30% of AGI</span> for cash, <span class="m">20%</span> for appreciated assets.<br><br>
       <strong>What you control:</strong><br>
@@ -1111,7 +1181,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🛢️</span> Oil & Gas Investments</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🛢️</span> Oil & Gas Investments</span></summary>
     <div class="strategy-body">
       <strong>Why politicians invest in oil:</strong> The tax code gives oil and gas investments uniquely favorable treatment.<br><br>
       <strong>Intangible Drilling Costs (IDCs):</strong> 65-80% of well cost. <span class="m">100% deductible in year 1</span> for independent producers. These aren't passive losses — they can offset W-2 income.<br><br>
@@ -1126,7 +1196,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🌲</span> Conservation Easements</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🌲</span> Conservation Easements</span></summary>
     <div class="strategy-body">
       Donate development rights on land to a land trust. Deduct the difference between the land's "highest and best use" value and its restricted value.<br><br>
       <strong>Historically:</strong> Syndicated deals offered 4:1 ratios — invest $250k, get $1M deduction.
@@ -1139,7 +1209,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">📝</span> Installment Sale to Grantor Trust</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">📝</span> Installment Sale to Grantor Trust</span></summary>
     <div class="strategy-body">
       Sell appreciated assets to your own IDGT in exchange for a promissory note at the AFR (Applicable Federal Rate).<br><br>
       <strong>Why it works:</strong> Under <span class="irc">Rev. Rul. 85-13</span>, a sale to your own grantor trust is <strong>not a taxable event</strong>. No capital gains triggered.<br><br>
@@ -1163,7 +1233,7 @@ body {
   </div>
 
   <details class="strategy" open>
-    <summary><span class="strategy-title"><span class="icon">🗺️</span> No-Income-Tax States</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🗺️</span> No-Income-Tax States</span></summary>
     <div class="strategy-body">
       <strong>9 states with zero state income tax:</strong> Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, Wyoming.<br><br>
       A high earner at <span class="m">$200k</span> saves <span class="m">$15,000+/yr</span> moving from a high-tax state (CA 13.3%, NY 10.9%) to a zero-tax state.<br><br>
@@ -1176,7 +1246,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🏝️</span> Puerto Rico Act 60</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🏝️</span> Puerto Rico Act 60</span></summary>
     <div class="strategy-body">
       <strong>Corporate tax:</strong> <span class="m">4%</span> (vs. 21% federal). <strong>Capital gains:</strong> <span class="m">0%</span> for pre-2026 decree holders, <span class="m">4%</span> for new applicants after 2025.<br><br>
       <strong>Requirements:</strong> Become a bona fide PR resident (183+ days/yr). Must not have been a PR resident in 15 years prior.<br><br>
@@ -1186,7 +1256,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🌐</span> State Trust Situs Planning</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🌐</span> State Trust Situs Planning</span></summary>
     <div class="strategy-body">
       Create trusts in states with <strong>no state income tax</strong> on trust income AND <strong>no rule against perpetuities</strong>:<br><br>
       &bull; <strong>South Dakota:</strong> No income tax, perpetual trusts, strong asset protection, trust-friendly courts<br>
@@ -1197,7 +1267,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">₿</span> Cryptocurrency Tax Strategies</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">₿</span> Cryptocurrency Tax Strategies</span></summary>
     <div class="strategy-body">
       <strong>Wash sale rule does NOT apply to crypto</strong> (as of 2026). Crypto is classified as "property," not "securities." You can sell at a loss and <strong>immediately rebuy</strong> the same asset — harvesting the tax loss while maintaining your position.<br><br>
       &bull; <strong>Tax-loss harvesting:</strong> Sell losers, offset gains + $3k/yr against ordinary income. Buy back immediately<br>
@@ -1212,7 +1282,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">✈️</span> Foreign Earned Income Exclusion</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">✈️</span> Foreign Earned Income Exclusion</span></summary>
     <div class="strategy-body">
       <span class="irc">§911</span> US citizens living abroad can exclude up to <span class="m">$126,500</span> (2025) of foreign earned income from federal taxes. Must meet either:<br><br>
       &bull; <strong>Physical presence test:</strong> 330+ days outside the US in a 12-month period<br>
@@ -1222,7 +1292,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🎁</span> Donor-Advised Fund (DAF) Bunching</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🎁</span> Donor-Advised Fund (DAF) Bunching</span></summary>
     <div class="strategy-body">
       <strong>Strategy:</strong> Concentrate 3-5 years of charitable donations into a single year via a DAF. Itemize that year (exceeding the standard deduction). Take the standard deduction in other years.<br><br>
       <strong>How it works:</strong> Contribute cash or appreciated stock to a DAF → immediate tax deduction → distribute to charities over time at your discretion.<br><br>
@@ -1237,7 +1307,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">📉</span> Tax-Loss Harvesting</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">📉</span> Tax-Loss Harvesting</span></summary>
     <div class="strategy-body">
       Sell investments that are <strong>down</strong> to realize capital losses. Offset capital gains dollar-for-dollar, plus deduct up to <span class="m">$3,000/yr</span> against ordinary income. Unused losses <strong>carry forward forever</strong>.<br><br>
       Buy a similar (not "substantially identical") fund immediately to maintain market exposure. Example: sell S&P 500 index fund → buy total market fund.<br><br>
@@ -1246,7 +1316,7 @@ body {
   </details>
 
   <details class="strategy">
-    <summary><span class="strategy-title"><span class="icon">🎗️</span> Qualified Charitable Distribution (Age 70½+)</span></summary>
+    <summary><input type="checkbox" class="strategy-check"><span class="strategy-title"><span class="icon">🎗️</span> Qualified Charitable Distribution (Age 70½+)</span></summary>
     <div class="strategy-body">
       <span class="irc">§408(d)(8)</span> Donate up to <span class="m">$105,000</span> directly from your IRA to charity. Counts toward your Required Minimum Distribution (RMD) but is <strong>NOT included in taxable income</strong>.<br><br>
       Far better than: withdraw IRA → pay income tax → donate cash → claim deduction. QCD skips all of that — the money goes directly from IRA to charity, never hits your tax return.
@@ -1343,6 +1413,19 @@ body {
     <li><a href="https://www.fidelitycharitable.org/guidance/charitable-tax-strategies/bunching-charitable-donations.html">Fidelity Charitable — Bunching Donations Strategy</a></li>
   </ul>
 </div>
+
+<script>
+// Persist checkbox state
+document.querySelectorAll('.strategy-check').forEach((cb, i) => {
+  const key = 'tax-bp-check-' + i;
+  cb.checked = localStorage.getItem(key) === 'true';
+  cb.addEventListener('change', () => {
+    localStorage.setItem(key, cb.checked);
+    // Prevent details toggle when clicking checkbox
+  });
+  cb.addEventListener('click', (e) => e.stopPropagation());
+});
+</script>
 
 </body>
 </html>
