@@ -3,293 +3,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monthly Credit & Perk Tracker — Q2 2026</title>
+<title>Monthly Credit Tracker — Accordion Foldout — Q2 2026</title>
 <style>
-  @page { size: letter portrait; margin: 0.4in; }
+  @page { size: letter portrait; margin: 0.3in; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #e8e8e8;
+    background: #d0d0d0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0.5in;
-  }
-
-  .page {
-    width: 7.5in;
-    background: #fff;
     padding: 0.4in;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
-    page-break-inside: avoid;
+    gap: 0.3in;
   }
 
-  .page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 3px solid #1a1a2e;
-    padding-bottom: 0.08in;
-    margin-bottom: 0.15in;
+  /* Each strip is 3 panels tall, 1 panel wide */
+  .strip {
+    width: 3.375in;
+    height: 6.375in; /* 3 × 2.125in */
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
   }
-  .page-title {
-    font-size: 16pt;
-    font-weight: 900;
-    color: #1a1a2e;
+  .strip-label {
+    position: absolute;
+    top: -0.18in;
+    left: 0;
+    font-size: 7pt;
+    font-weight: 800;
+    color: #888;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
-  .page-quarter {
-    font-size: 11pt;
-    font-weight: 800;
-    color: #555;
-  }
 
-  .subtitle {
-    font-size: 9pt;
-    color: #666;
-    margin-bottom: 0.2in;
-    font-weight: 600;
-  }
-
-  /* Card Section */
-  .card-section {
-    margin-bottom: 0.2in;
-    border: 1.5pt solid #ddd;
-    border-radius: 6px;
+  /* Each panel = one credit card face */
+  .panel {
+    width: 3.375in;
+    height: 2.125in;
+    padding: 0.06in 0.08in;
+    position: relative;
     overflow: hidden;
   }
-  .card-section-header {
+
+  /* Fold lines */
+  .fold-line {
+    width: 100%;
+    border: none;
+    border-top: 1.5px dashed #bbb;
+    margin: 0;
+  }
+
+  /* Panel headers */
+  .panel-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.06in 0.12in;
-    font-size: 10pt;
+    padding: 0.03in 0.04in;
+    margin-bottom: 0.03in;
+    border-radius: 3px;
+  }
+  .panel-header.delta { background: #1a1a2e; color: #fff; }
+  .panel-header.gold { background: #9a7b10; color: #fff; }
+  .panel-header.discover { background: #e85500; color: #fff; }
+  .panel-header.perks { background: #3d1552; color: #fff; }
+  .panel-header.summary { background: #0a3d0a; color: #fff; }
+  .panel-header.title-bar { background: #111; color: #fff; }
+
+  .panel-header .h-title {
+    font-size: 6.5pt;
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
   }
-  .card-section-header .fee {
-    font-size: 8.5pt;
+  .panel-header .h-fee {
+    font-size: 5.5pt;
     font-weight: 700;
-    opacity: 0.8;
+    opacity: 0.85;
   }
-  .card-section-header.delta { background: #1a1a2e; color: #fff; }
-  .card-section-header.gold { background: #c49b30; color: #fff; }
-  .card-section-header.discover { background: #ff6600; color: #fff; }
-  .card-section-header.csp { background: #003087; color: #fff; }
 
-  /* Month Grid */
-  .month-grid {
+  /* Month grid */
+  .mgrid {
     display: grid;
-    grid-template-columns: 2.2in repeat(6, 1fr);
-    border-bottom: 1px solid #eee;
+    grid-template-columns: 1.15in repeat(6, 1fr);
+    border-bottom: 0.5px solid #ddd;
   }
-  .month-grid:last-child { border-bottom: none; }
+  .mgrid:last-child { border-bottom: none; }
 
-  .month-grid.header-row {
-    background: #f5f5f5;
-    font-size: 7.5pt;
-    font-weight: 800;
+  .mgrid.hdr {
+    background: #f0f0f0;
+  }
+  .mgrid.hdr > div {
+    font-size: 5.5pt;
+    font-weight: 900;
     text-transform: uppercase;
     color: #555;
-  }
-  .month-grid.header-row > div {
-    padding: 0.03in 0.04in;
     text-align: center;
-    border-left: 1px solid #eee;
+    padding: 0.015in 0;
+    border-left: 0.5px solid #ddd;
   }
-  .month-grid.header-row > div:first-child {
+  .mgrid.hdr > div:first-child {
     text-align: left;
+    padding-left: 0.04in;
     border-left: none;
   }
 
-  .credit-row {
-    font-size: 8pt;
+  .mgrid.row > div {
+    font-size: 5.5pt;
     font-weight: 700;
     color: #222;
-  }
-  .credit-row > div {
-    padding: 0.04in 0.04in;
-    border-left: 1px solid #eee;
+    padding: 0.025in 0;
+    border-left: 0.5px solid #eee;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .credit-row > div:first-child {
+  .mgrid.row > div:first-child {
     justify-content: flex-start;
+    padding-left: 0.04in;
     border-left: none;
-    padding-left: 0.08in;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .credit-name {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .credit-name .main {
-    font-size: 8pt;
-    font-weight: 800;
+  .cr-main {
+    font-size: 6pt;
+    font-weight: 900;
     color: #000;
+    line-height: 1.2;
   }
-  .credit-name .detail {
-    font-size: 6.5pt;
+  .cr-detail {
+    font-size: 4.5pt;
     color: #666;
     font-weight: 600;
+    line-height: 1.1;
   }
-  .credit-amt {
+  .amt {
     color: #006622;
     font-weight: 900;
-    font-size: 8pt;
-    margin-right: 0.04in;
   }
 
   /* Checkbox */
-  .check-box {
-    width: 14px;
-    height: 14px;
-    border: 1.5pt solid #999;
-    border-radius: 2px;
+  .cb {
+    width: 11px;
+    height: 11px;
+    border: 1.2pt solid #888;
+    border-radius: 1.5px;
     display: inline-block;
   }
 
-  /* Frequency label rows */
-  .freq-row {
-    background: #f9f9f9;
-    font-size: 7pt;
-    font-weight: 900;
-    text-transform: uppercase;
-    color: #888;
-    letter-spacing: 0.5px;
-    padding: 0.02in 0.08in;
-    border-bottom: 1px solid #eee;
-  }
-
-  /* Quarterly / Semi-Annual / Annual sections */
-  .period-section {
-    margin-bottom: 0.2in;
-    border: 1.5pt solid #ddd;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .period-header {
-    background: #2d2d44;
-    color: #fff;
-    padding: 0.05in 0.12in;
-    font-size: 10pt;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .period-grid {
+  /* Quarterly grid */
+  .qgrid {
     display: grid;
-    grid-template-columns: 2.2in repeat(4, 1fr);
-    border-bottom: 1px solid #eee;
+    grid-template-columns: 1.15in repeat(4, 1fr);
+    border-bottom: 0.5px solid #ddd;
   }
-  .period-grid:last-child { border-bottom: none; }
-  .period-grid.header-row > div {
-    padding: 0.03in 0.04in;
-    text-align: center;
-    border-left: 1px solid #eee;
-    background: #f5f5f5;
-    font-size: 7.5pt;
-    font-weight: 800;
+  .qgrid:last-child { border-bottom: none; }
+  .qgrid.hdr > div {
+    font-size: 5pt;
+    font-weight: 900;
     text-transform: uppercase;
     color: #555;
+    text-align: center;
+    padding: 0.015in 0;
+    border-left: 0.5px solid #ddd;
+    background: #f0f0f0;
   }
-  .period-grid.header-row > div:first-child {
+  .qgrid.hdr > div:first-child {
     text-align: left;
+    padding-left: 0.04in;
     border-left: none;
   }
-  .period-grid.credit-row > div {
-    padding: 0.04in 0.04in;
-    border-left: 1px solid #eee;
+  .qgrid.row > div {
+    font-size: 5.5pt;
+    font-weight: 700;
+    padding: 0.02in 0.02in;
+    border-left: 0.5px solid #eee;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 8pt;
-    font-weight: 700;
+    flex-direction: column;
   }
-  .period-grid.credit-row > div:first-child {
+  .qgrid.row > div:first-child {
     justify-content: flex-start;
+    align-items: flex-start;
+    padding-left: 0.04in;
     border-left: none;
-    padding-left: 0.08in;
   }
 
-  /* Annual grid - 2 columns */
-  .annual-grid {
-    display: grid;
-    grid-template-columns: 2.8in 1fr 1fr;
-    border-bottom: 1px solid #eee;
+  /* Annual perks list */
+  .perk-row {
+    display: flex;
+    align-items: center;
+    gap: 0.06in;
+    padding: 0.025in 0.04in;
+    border-bottom: 0.5px solid #eee;
   }
-  .annual-grid:last-child { border-bottom: none; }
-  .annual-grid > div {
-    padding: 0.04in 0.06in;
-    border-left: 1px solid #eee;
-    font-size: 8pt;
+  .perk-row:last-child { border-bottom: none; }
+  .perk-info {
+    flex: 1;
+  }
+  .perk-main {
+    font-size: 6pt;
+    font-weight: 900;
+    color: #000;
+    line-height: 1.2;
+  }
+  .perk-detail {
+    font-size: 4.5pt;
+    color: #666;
+    font-weight: 600;
+  }
+  .perk-date {
+    font-size: 5pt;
     font-weight: 700;
+    color: #555;
+    width: 0.55in;
+    text-align: right;
+  }
+  .perk-auto {
+    font-size: 5pt;
+    font-weight: 900;
+    color: #006622;
+  }
+
+  /* Semi-annual grid */
+  .sgrid {
+    display: grid;
+    grid-template-columns: 1.6in 1fr 1fr;
+    border-bottom: 0.5px solid #ddd;
+  }
+  .sgrid > div {
+    font-size: 5.5pt;
+    font-weight: 700;
+    padding: 0.02in 0.04in;
+    border-left: 0.5px solid #eee;
     display: flex;
     align-items: center;
   }
-  .annual-grid > div:first-child {
-    border-left: none;
+  .sgrid > div:first-child { border-left: none; }
+  .sgrid.hdr > div {
+    font-size: 5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #555;
+    background: #f0f0f0;
   }
-  .annual-grid.header-row > div {
-    background: #f5f5f5;
-    font-size: 7.5pt;
+  .sgrid.row > div:not(:first-child) { justify-content: center; }
+
+  /* Value summary */
+  .val-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.04in;
+    padding: 0.04in;
+  }
+  .val-item {
+    text-align: center;
+    padding: 0.03in;
+    border-radius: 3px;
+  }
+  .val-item.green { background: #e8f5e8; }
+  .val-item.red { background: #fde8e8; }
+  .val-item.blue { background: #e8ecf5; }
+  .val-label {
+    font-size: 4.5pt;
     font-weight: 800;
     text-transform: uppercase;
     color: #555;
   }
-
-  /* Summary box */
-  .summary-box {
-    margin-top: 0.15in;
-    border: 2pt solid #1a1a2e;
-    border-radius: 6px;
-    padding: 0.1in 0.15in;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.08in;
-  }
-  .summary-item {
-    text-align: center;
-  }
-  .summary-label {
-    font-size: 7pt;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: #666;
-  }
-  .summary-value {
-    font-size: 14pt;
+  .val-num {
+    font-size: 10pt;
     font-weight: 900;
-    color: #006622;
   }
-  .summary-value.cost {
-    color: #cc0000;
-  }
-  .summary-value.net {
-    color: #1a1a2e;
-  }
+  .val-num.green { color: #006622; }
+  .val-num.red { color: #cc0000; }
+  .val-num.blue { color: #003399; }
 
-  .footer-note {
-    margin-top: 0.1in;
-    font-size: 7pt;
+  /* Footer */
+  .panel-footer {
+    position: absolute;
+    bottom: 0.03in;
+    left: 0.08in;
+    right: 0.08in;
+    font-size: 4.5pt;
     color: #888;
+    font-weight: 700;
     text-align: center;
-    font-weight: 600;
+    line-height: 1.3;
+  }
+  .panel-footer strong { color: #cc0000; }
+
+  /* Section label */
+  .sec-label {
+    font-size: 5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #888;
+    padding: 0.02in 0.04in 0.01in;
   }
 
-  .highlight-row { background: #fffbeb; }
+  /* Expires box */
+  .expires {
+    background: #cc0000;
+    color: #fff;
+    font-size: 5pt;
+    font-weight: 900;
+    text-align: center;
+    padding: 0.02in;
+    border-radius: 2px;
+    margin: 0.03in 0.04in;
+  }
+
+  /* Notes area */
+  .notes-lines {
+    padding: 0.04in;
+  }
+  .note-line {
+    border-bottom: 0.5px solid #ccc;
+    height: 0.18in;
+    width: 100%;
+  }
+
+  /* Tip box */
+  .tip-box {
+    background: #fffbeb;
+    border: 1px solid #e8d44d;
+    border-radius: 3px;
+    padding: 0.03in 0.05in;
+    margin: 0.03in 0.04in;
+    font-size: 5pt;
+    font-weight: 700;
+    color: #5a4600;
+    line-height: 1.3;
+  }
+  .tip-box strong { color: #000; }
+
+  /* Discover spending tracker */
+  .spend-write {
+    font-size: 7pt;
+    font-weight: 900;
+    color: #333;
+    border-bottom: 1px solid #999;
+    min-width: 0.6in;
+    display: inline-block;
+    text-align: center;
+  }
 
   @media print {
-    body { background: #fff; padding: 0; }
-    .page { box-shadow: none; width: 100%; padding: 0.3in; }
+    body { background: #fff; padding: 0.2in; gap: 0.25in; }
+    .strip { box-shadow: none; }
+    .strip-label { display: none; }
     * {
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
@@ -300,287 +366,329 @@
 </head>
 <body>
 
-<div class="page">
+<!-- ====================================================== -->
+<!-- SIDE 1 (FRONT) — Print first, then flip & print Side 2 -->
+<!-- ====================================================== -->
+<div style="position:relative;">
+  <div class="strip-label">SIDE 1 — FRONT (print this side first)</div>
+  <div class="strip">
 
-  <div class="page-header">
-    <div class="page-title">Credit & Perk Tracker</div>
-    <div class="page-quarter">Q2 2026 (Apr — Jun)</div>
+    <!-- ======== PANEL 1: TITLE + DELTA SKYMILES PLAT ======== -->
+    <div class="panel" style="background:#f8f9fc;">
+      <div class="panel-header title-bar">
+        <span class="h-title">Credit Tracker — Q2 2026</span>
+        <span class="h-fee">★ = wife's card · Check off monthly</span>
+      </div>
+
+      <div class="panel-header delta" style="margin-top:0.03in;">
+        <span class="h-title">★ Delta SkyMiles Platinum</span>
+        <span class="h-fee">$350/yr</span>
+      </div>
+
+      <div class="mgrid hdr">
+        <div>Credit</div>
+        <div>Apr</div><div>May</div><div>Jun</div>
+        <div>Jul</div><div>Aug</div><div>Sep</div>
+      </div>
+      <div class="mgrid row">
+        <div>
+          <span class="cr-main"><span class="amt">$10</span> Rideshare</span>
+          <span class="cr-detail">Uber · Lyft · Curb · Alto</span>
+        </div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+      </div>
+      <div class="mgrid row">
+        <div>
+          <span class="cr-main"><span class="amt">$9.99</span> Uber One</span>
+          <span class="cr-detail">Activate by Jun 25, 2026!</span>
+        </div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+      </div>
+
+      <div class="tip-box" style="margin-top:0.04in;">
+        <strong>TIP:</strong> Book all Delta flights on this card → free checked bag for you + 8 companions. 20% back on in-flight food/Wi-Fi.
+      </div>
+    </div>
+
+    <hr class="fold-line">
+
+    <!-- ======== PANEL 2: AMEX GOLD MONTHLY ======== -->
+    <div class="panel" style="background:#fdfaf0;">
+      <div class="panel-header gold">
+        <span class="h-title">★ Amex Gold — Monthly Credits</span>
+        <span class="h-fee">$325/yr</span>
+      </div>
+
+      <div class="mgrid hdr">
+        <div>Credit</div>
+        <div>Apr</div><div>May</div><div>Jun</div>
+        <div>Jul</div><div>Aug</div><div>Sep</div>
+      </div>
+      <div class="mgrid row">
+        <div>
+          <span class="cr-main"><span class="amt">$10</span> Uber Cash</span>
+          <span class="cr-detail">Auto-loaded to Uber account</span>
+        </div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+      </div>
+      <div class="mgrid row">
+        <div>
+          <span class="cr-main"><span class="amt">$10</span> Dining Credit</span>
+          <span class="cr-detail">Grubhub·Cheesecake·Five Guys·Goldbelly·wine.com</span>
+        </div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+      </div>
+      <div class="mgrid row">
+        <div>
+          <span class="cr-main"><span class="amt">$7</span> Dunkin'</span>
+          <span class="cr-detail">Statement credit at Dunkin' Donuts</span>
+        </div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+        <div><span class="cb"></span></div><div><span class="cb"></span></div><div><span class="cb"></span></div>
+      </div>
+
+      <div class="sec-label" style="margin-top:0.02in;">Semi-Annual — Enroll Required</div>
+      <div class="sgrid hdr">
+        <div>Credit</div><div>H1 (Jan–Jun)</div><div>H2 (Jul–Dec)</div>
+      </div>
+      <div class="sgrid row">
+        <div><span class="cr-main"><span class="amt">$50</span> Resy Dining</span></div>
+        <div><span class="cb"></span></div>
+        <div><span class="cb"></span></div>
+      </div>
+    </div>
+
+    <hr class="fold-line">
+
+    <!-- ======== PANEL 3: DISCOVER + CSP ======== -->
+    <div class="panel" style="background:#fff5ee;">
+      <div class="panel-header discover">
+        <span class="h-title">Discover It — 5% Quarterly</span>
+        <span class="h-fee">$0/yr · Activate each Q!</span>
+      </div>
+
+      <div class="qgrid hdr">
+        <div>Quarter</div>
+        <div>Q2 Apr–Jun</div><div>Q3 Jul–Sep</div><div>Q4 Oct–Dec</div><div>Q1 Jan–Mar</div>
+      </div>
+      <div class="qgrid row">
+        <div>
+          <span class="cr-main">5% Category</span>
+          <span class="cr-detail">Up to $1,500/quarter</span>
+        </div>
+        <div>
+          <span style="font-size:5pt; font-weight:900; color:#006622;">Restaurants</span>
+          <span style="font-size:5pt; font-weight:900; color:#006622;">+Home Impr.</span>
+          <span class="cb" style="margin-top:1px;"></span>
+        </div>
+        <div>
+          <span style="font-size:5pt; color:#888;">TBD</span>
+          <span class="cb" style="margin-top:1px;"></span>
+        </div>
+        <div>
+          <span style="font-size:5pt; color:#888;">TBD</span>
+          <span class="cb" style="margin-top:1px;"></span>
+        </div>
+        <div>
+          <span style="font-size:5pt; color:#888;">TBD</span>
+          <span class="cb" style="margin-top:1px;"></span>
+        </div>
+      </div>
+      <div class="qgrid row" style="background:#fffbeb;">
+        <div>
+          <span class="cr-main">$ Spent / $1,500</span>
+          <span class="cr-detail">Track to avoid exceeding cap</span>
+        </div>
+        <div><span class="spend-write">&nbsp;</span></div>
+        <div><span class="spend-write">&nbsp;</span></div>
+        <div><span class="spend-write">&nbsp;</span></div>
+        <div><span class="spend-write">&nbsp;</span></div>
+      </div>
+
+      <div style="height:0.06in;"></div>
+
+      <div class="panel-header" style="background:#003087; color:#fff;">
+        <span class="h-title">Chase Sapphire Preferred</span>
+        <span class="h-fee">$95/yr</span>
+      </div>
+      <div class="sgrid hdr">
+        <div>Perk</div><div>Status</div><div>Date</div>
+      </div>
+      <div class="sgrid row">
+        <div><span class="cr-main"><span class="amt">$50</span> Hotel Credit</span></div>
+        <div><span class="cb"></span></div>
+        <div style="font-size:5pt;">__/__/__</div>
+      </div>
+
+      <div class="panel-footer">
+        discover.com/activate · Unused credits do NOT roll over · ★ = wife's card
+      </div>
+    </div>
+
   </div>
-  <div class="subtitle">Check off each credit as you use it. Unused credits do NOT roll over. ★ = wife's card</div>
+</div>
 
-  <!-- ============================================ -->
-  <!-- DELTA SKYMILES PLATINUM - MONTHLY            -->
-  <!-- ============================================ -->
-  <div class="card-section">
-    <div class="card-section-header delta">
-      <span>★ Delta SkyMiles Platinum — Monthly Credits</span>
-      <span class="fee">$350/yr</span>
+<!-- ====================================================== -->
+<!-- SIDE 2 (BACK) — Flip paper & print this side           -->
+<!-- ====================================================== -->
+<div style="position:relative;">
+  <div class="strip-label">SIDE 2 — BACK (flip paper, print this side)</div>
+  <div class="strip">
+
+    <!-- ======== PANEL 4: ANNUAL PERKS ======== -->
+    <div class="panel" style="background:#f5f0fa;">
+      <div class="panel-header perks">
+        <span class="h-title">Annual Perks — Don't Forget!</span>
+        <span class="h-fee">Use before renewal date</span>
+      </div>
+
+      <div class="perk-row">
+        <span class="cb"></span>
+        <div class="perk-info">
+          <div class="perk-main"><span class="amt">FREE</span> ★ Delta Companion Certificate</div>
+          <div class="perk-detail">1 free domestic round-trip after renewal (pay taxes only $22–$250)</div>
+        </div>
+        <div class="perk-date">__/__/__</div>
+      </div>
+
+      <div class="perk-row">
+        <span class="cb"></span>
+        <div class="perk-info">
+          <div class="perk-main"><span class="amt">$120</span> ★ Global Entry / TSA Pre</div>
+          <div class="perk-detail">Every 4 years — check expiration before applying</div>
+        </div>
+        <div class="perk-date">__/__/__</div>
+      </div>
+
+      <div class="perk-row">
+        <div class="perk-auto">AUTO</div>
+        <div class="perk-info">
+          <div class="perk-main">★ Delta Free Checked Bag</div>
+          <div class="perk-detail">Book Delta on this card → free bag for you + up to 8 companions</div>
+        </div>
+        <div class="perk-date">—</div>
+      </div>
+
+      <div class="perk-row">
+        <div class="perk-auto">AUTO</div>
+        <div class="perk-info">
+          <div class="perk-main">★ Delta Priority Boarding</div>
+          <div class="perk-detail">Zone 1 priority boarding when ticket bought on card</div>
+        </div>
+        <div class="perk-date">—</div>
+      </div>
+
+      <div class="perk-row">
+        <div class="perk-auto">AUTO</div>
+        <div class="perk-info">
+          <div class="perk-main">★ 20% Back In-Flight Purchases</div>
+          <div class="perk-detail">Statement credit on Delta food, drinks, Wi-Fi</div>
+        </div>
+        <div class="perk-date">—</div>
+      </div>
+
+      <div class="perk-row">
+        <span class="cb"></span>
+        <div class="perk-info">
+          <div class="perk-main">★ TakeOff 15 — 15% Off Delta Flights</div>
+          <div class="perk-detail">Discount on Main Cabin+ at delta.com (auto-applied at checkout)</div>
+        </div>
+        <div class="perk-date">—</div>
+      </div>
     </div>
-    <div class="month-grid header-row">
-      <div>Credit</div>
-      <div>Apr</div>
-      <div>May</div>
-      <div>Jun</div>
-      <div>Jul</div>
-      <div>Aug</div>
-      <div>Sep</div>
-    </div>
-    <div class="month-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$10</span> Rideshare Credit</span>
-          <span class="detail">Uber, Lyft, Curb, Revel, Alto</span>
+
+    <hr class="fold-line">
+
+    <!-- ======== PANEL 5: VALUE SUMMARY ======== -->
+    <div class="panel" style="background:#f0f4f0;">
+      <div class="panel-header summary">
+        <span class="h-title">Value Summary — Are You Ahead?</span>
+        <span class="h-fee">All cards combined</span>
+      </div>
+
+      <div class="val-grid">
+        <div class="val-item green">
+          <div class="val-label">Delta Plat ★</div>
+          <div class="val-num green">$240</div>
+          <div class="val-label">credits/yr</div>
+        </div>
+        <div class="val-item green">
+          <div class="val-label">Gold ★</div>
+          <div class="val-num green">$424</div>
+          <div class="val-label">credits/yr</div>
+        </div>
+        <div class="val-item green">
+          <div class="val-label">Total Credits</div>
+          <div class="val-num green">$664</div>
+          <div class="val-label">per year</div>
         </div>
       </div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-    </div>
-    <div class="month-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$9.99</span> Uber One Membership</span>
-          <span class="detail">Must activate by Jun 25, 2026</span>
+
+      <div class="val-grid" style="padding-top:0;">
+        <div class="val-item red">
+          <div class="val-label">Total Fees</div>
+          <div class="val-num red">-$770</div>
+          <div class="val-label">per year</div>
+        </div>
+        <div class="val-item blue">
+          <div class="val-label">Companion Cert</div>
+          <div class="val-num blue">$200–600</div>
+          <div class="val-label">est. value</div>
+        </div>
+        <div class="val-item" style="background:#f5f5e0;">
+          <div class="val-label">Net w/ Cert</div>
+          <div class="val-num green">+$94–494</div>
+          <div class="val-label">ahead/yr</div>
         </div>
       </div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
+
+      <div class="tip-box">
+        <strong>KEY:</strong> You must use <strong>every monthly credit</strong> or you're losing money.
+        At 100% utilization + companion cert, these cards pay for themselves and then some.
+        Miss even 2 months and you're underwater on fees.
+      </div>
     </div>
+
+    <hr class="fold-line">
+
+    <!-- ======== PANEL 6: NOTES + REMINDERS ======== -->
+    <div class="panel" style="background:#fafafa;">
+      <div class="panel-header" style="background:#444; color:#fff;">
+        <span class="h-title">Reminders & Notes</span>
+        <span class="h-fee">Q2 2026</span>
+      </div>
+
+      <div class="tip-box" style="background:#fde8e8; border-color:#d88;">
+        <strong>ENROLL NOW:</strong><br>
+        ☐ Delta Plat rideshare credit (Amex app → Benefits)<br>
+        ☐ Delta Plat Uber One (activate by Jun 25, 2026)<br>
+        ☐ Gold dining credit (Amex app → Benefits)<br>
+        ☐ Gold Resy credit (resy.com → link Amex)<br>
+        ☐ Discover 5% (discover.com/activate)
+      </div>
+
+      <div class="tip-box" style="background:#e8ecf5; border-color:#99b;">
+        <strong>REMEMBER:</strong><br>
+        • Uber credits stack: $10 Gold + $10 Delta = <strong>$20/mo Uber</strong><br>
+        • Uber One paid by Delta Plat = free delivery on both<br>
+        • Gold 4× dining is separate from $10 dining credit<br>
+        • Discover 5% must be activated EVERY quarter
+      </div>
+
+      <div class="notes-lines">
+        <div class="note-line"></div>
+        <div class="note-line"></div>
+        <div class="note-line"></div>
+      </div>
+
+      <div class="expires">REPRINT BY JUL 1 2026 — Discover categories + credit amounts may change</div>
+    </div>
+
   </div>
-
-  <!-- ============================================ -->
-  <!-- AMEX GOLD - MONTHLY                          -->
-  <!-- ============================================ -->
-  <div class="card-section">
-    <div class="card-section-header gold">
-      <span>★ Amex Gold — Monthly Credits</span>
-      <span class="fee">$325/yr</span>
-    </div>
-    <div class="month-grid header-row">
-      <div>Credit</div>
-      <div>Apr</div>
-      <div>May</div>
-      <div>Jun</div>
-      <div>Jul</div>
-      <div>Aug</div>
-      <div>Sep</div>
-    </div>
-    <div class="month-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$10</span> Uber Cash</span>
-          <span class="detail">Loaded to Uber account monthly</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-    </div>
-    <div class="month-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$10</span> Dining Credit</span>
-          <span class="detail">Grubhub · Cheesecake Factory · Five Guys · Goldbelly · wine.com</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-    </div>
-    <div class="month-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$7</span> Dunkin' Credit</span>
-          <span class="detail">Statement credit at Dunkin' Donuts</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-    </div>
-  </div>
-
-  <!-- ============================================ -->
-  <!-- DISCOVER IT - QUARTERLY ACTIVATION           -->
-  <!-- ============================================ -->
-  <div class="card-section">
-    <div class="card-section-header discover">
-      <span>Discover It — Quarterly 5% Activation</span>
-      <span class="fee">$0/yr</span>
-    </div>
-    <div class="period-grid header-row">
-      <div>Quarter</div>
-      <div>Q2 (Apr-Jun)</div>
-      <div>Q3 (Jul-Sep)</div>
-      <div>Q4 (Oct-Dec)</div>
-      <div>Q1 (Jan-Mar)</div>
-    </div>
-    <div class="period-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main">5% Category (up to $1,500)</span>
-          <span class="detail">Must activate at discover.com/activate</span>
-        </div>
-      </div>
-      <div style="flex-direction:column; font-size:7pt; text-align:center;">
-        <span style="font-weight:900; color:#006622;">Restaurants +</span>
-        <span style="font-weight:900; color:#006622;">Home Improv.</span>
-        <span class="check-box" style="margin-top:2px;"></span>
-      </div>
-      <div style="flex-direction:column; font-size:7pt;">
-        <span style="color:#888;">TBD</span>
-        <span class="check-box" style="margin-top:2px;"></span>
-      </div>
-      <div style="flex-direction:column; font-size:7pt;">
-        <span style="color:#888;">TBD</span>
-        <span class="check-box" style="margin-top:2px;"></span>
-      </div>
-      <div style="flex-direction:column; font-size:7pt;">
-        <span style="color:#888;">TBD</span>
-        <span class="check-box" style="margin-top:2px;"></span>
-      </div>
-    </div>
-    <div class="period-grid credit-row highlight-row">
-      <div>
-        <div class="credit-name">
-          <span class="main">Spending Used / $1,500 Cap</span>
-          <span class="detail">Track 5% spend to avoid exceeding cap</span>
-        </div>
-      </div>
-      <div style="font-size:9pt; font-weight:900;">$_____ </div>
-      <div style="font-size:9pt; font-weight:900;">$_____ </div>
-      <div style="font-size:9pt; font-weight:900;">$_____ </div>
-      <div style="font-size:9pt; font-weight:900;">$_____ </div>
-    </div>
-  </div>
-
-  <!-- ============================================ -->
-  <!-- SEMI-ANNUAL CREDITS                          -->
-  <!-- ============================================ -->
-  <div class="card-section">
-    <div class="card-section-header" style="background:#2d2d44; color:#fff;">
-      <span>★ Semi-Annual Credits</span>
-      <span class="fee">Enroll required</span>
-    </div>
-    <div class="annual-grid header-row">
-      <div>Credit</div>
-      <div>H1 (Jan-Jun)</div>
-      <div>H2 (Jul-Dec)</div>
-    </div>
-    <div class="annual-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$50</span> Amex Gold — Resy Dining</span>
-          <span class="detail">Book through Resy app, must enroll</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span></div>
-      <div><span class="check-box"></span></div>
-    </div>
-  </div>
-
-  <!-- ============================================ -->
-  <!-- ANNUAL PERKS                                 -->
-  <!-- ============================================ -->
-  <div class="card-section">
-    <div class="card-section-header" style="background:#4a1942; color:#fff;">
-      <span>Annual Perks — Don't Forget!</span>
-      <span class="fee">Use before renewal</span>
-    </div>
-    <div class="annual-grid header-row">
-      <div>Perk</div>
-      <div>Status</div>
-      <div>Date Used</div>
-    </div>
-    <div class="annual-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">FREE</span> ★ Delta Companion Certificate</span>
-          <span class="detail">1 free domestic RT after card renewal (taxes only)</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span> Used</div>
-      <div>____/____/____</div>
-    </div>
-    <div class="annual-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main"><span class="credit-amt">$120</span> ★ Delta Global Entry / TSA Pre</span>
-          <span class="detail">Every 4 years — check if due</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span> Used</div>
-      <div>____/____/____</div>
-    </div>
-    <div class="annual-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main">★ Delta Free Checked Bag</span>
-          <span class="detail">Auto — book Delta flights on this card + up to 8 companions</span>
-        </div>
-      </div>
-      <div style="font-size:7pt; color:#006622; font-weight:900;">AUTOMATIC</div>
-      <div>—</div>
-    </div>
-    <div class="annual-grid credit-row">
-      <div>
-        <div class="credit-name">
-          <span class="main">CSP — $50 Hotel Credit</span>
-          <span class="detail">Annual $50 hotel credit through Chase Travel</span>
-        </div>
-      </div>
-      <div><span class="check-box"></span> Used</div>
-      <div>____/____/____</div>
-    </div>
-  </div>
-
-  <!-- ============================================ -->
-  <!-- VALUE SUMMARY                                -->
-  <!-- ============================================ -->
-  <div class="summary-box">
-    <div class="summary-item">
-      <div class="summary-label">Delta Plat Credits/yr</div>
-      <div class="summary-value">$240</div>
-    </div>
-    <div class="summary-item">
-      <div class="summary-label">Gold Credits/yr</div>
-      <div class="summary-value">$424</div>
-    </div>
-    <div class="summary-item">
-      <div class="summary-label">Total Credits/yr</div>
-      <div class="summary-value">$664</div>
-    </div>
-    <div class="summary-item">
-      <div class="summary-label">Total Fees/yr</div>
-      <div class="summary-value cost">-$675</div>
-    </div>
-    <div class="summary-item">
-      <div class="summary-label">Companion Cert Value</div>
-      <div class="summary-value">$200-600</div>
-    </div>
-  </div>
-
-  <div class="footer-note">
-    All credits require enrollment unless marked AUTOMATIC · Unused monthly credits do NOT roll over · Update this tracker every quarter<br>
-    ★ = wife's card · This is Q2 2026 — reprint for Q3 in Jul 2026 · <strong style="color:#cc0000;">NOT FINANCIAL ADVICE</strong>
-  </div>
-
 </div>
 
 </body>
