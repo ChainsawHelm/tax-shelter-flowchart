@@ -321,7 +321,8 @@
   <h1>Credit Card Cheat Sheet Generator</h1>
   <p class="tagline">
     A wallet-sized, printable cheat sheet that tells you the <strong>best credit card to use for every purchase</strong>.
-    Fold it in half, and it's the exact size of a credit card — keep it in your wallet.
+    Fold it in half, and it's the exact size of a credit card — keep it in your wallet.<br>
+    <span style="font-size:0.8rem; color:#888;">Built with <strong style="color:#555;">Claude Code</strong> by Anthropic — customizable with any AI agent.</span>
   </p>
 
   <h2>What Is This?</h2>
@@ -356,20 +357,73 @@
   </div>
 
   <div class="warn-box">
-    <strong>Important:</strong> This tool is for personal reference only. Credit card terms change — always verify current rates with your card issuer. The examples below use publicly available card benefits as of Q2 2026.
+    <strong>We are not financial advisors and we do not recommend any credit cards.</strong> This tool helps you organize cards you already own — it does not suggest which cards to apply for. Credit card terms change — always verify current rates with your card issuer. Consult a licensed financial advisor before making credit decisions.
+  </div>
+
+  <h2>Built With AI — Customize Your Own</h2>
+  <p class="tagline" style="margin-bottom:0.8rem;">
+    This cheat sheet was built and maintained using <strong><a href="https://claude.ai/claude-code" style="color:#111;">Claude Code</a></strong> (Anthropic's AI coding agent).
+    You can generate your own personalized version using any AI assistant — Claude, ChatGPT, Gemini, Copilot, or any coding agent.
+  </p>
+
+  <h3 style="font-size:0.9rem; font-weight:800; margin-bottom:0.4rem;">Option A — Use Claude Code (Recommended)</h3>
+  <ol>
+    <li><span class="step-num">1</span> Install <strong>Claude Code</strong> — Anthropic's CLI agent. Available at <a href="https://claude.ai/claude-code" style="color:#0050a0;">claude.ai/claude-code</a> or via <code style="background:#f0f0f0; padding:0.1rem 0.3rem; border-radius:3px; font-size:0.8rem;">npm install -g @anthropic-ai/claude-code</code></li>
+    <li><span class="step-num">2</span> Open a terminal in the folder containing this HTML file</li>
+    <li><span class="step-num">3</span> Run <code style="background:#f0f0f0; padding:0.1rem 0.3rem; border-radius:3px; font-size:0.8rem;">claude</code> to start a session</li>
+    <li><span class="step-num">4</span> Tell it: <em>"I have these credit cards: [list your cards]. Update cheat-sheet.html with my cards, ranked by category for the current quarter."</em></li>
+    <li><span class="step-num">5</span> Claude Code will read the file, research your cards' current benefits, and rewrite the HTML with your personalized rankings.</li>
+    <li><span class="step-num">6</span> Print and go!</li>
+  </ol>
+
+  <h3 style="font-size:0.9rem; font-weight:800; margin-top:1rem; margin-bottom:0.4rem;">Option B — Use Any AI Chat (ChatGPT, Gemini, Copilot, etc.)</h3>
+  <ol>
+    <li><span class="step-num">1</span> Copy the full HTML source of this file (right-click → View Page Source, or open in a text editor)</li>
+    <li><span class="step-num">2</span> Paste it into any AI chat and say: <em>"Here's a credit card cheat sheet template. I have these cards: [list your cards]. Replace the demo cards with mine and rank them by category. Keep the same HTML structure and styling."</em></li>
+    <li><span class="step-num">3</span> The AI will return updated HTML. Save it as an <code style="background:#f0f0f0; padding:0.1rem 0.3rem; border-radius:3px; font-size:0.8rem;">.html</code> file and open in your browser.</li>
+    <li><span class="step-num">4</span> Print and go!</li>
+  </ol>
+
+  <h3 style="font-size:0.9rem; font-weight:800; margin-top:1rem; margin-bottom:0.4rem;">Option C — Use an IDE with AI (Cursor, Windsurf, VS Code + Copilot)</h3>
+  <ol>
+    <li><span class="step-num">1</span> Open this HTML file in your AI-enabled IDE</li>
+    <li><span class="step-num">2</span> Use the inline AI chat to say: <em>"Replace the demo cards with my cards: [list]. Update the matrix rankings and card details."</em></li>
+    <li><span class="step-num">3</span> The AI will edit the file directly. Review, save, print.</li>
+  </ol>
+
+  <div class="tip-box">
+    <strong>Quarterly updates are easy:</strong> Just tell your AI assistant <em>"It's Q3 2026 now. Update the Discover rotating categories and check if any card benefits changed."</em> The AI will research current benefits and update the HTML.
+  </div>
+
+  <div class="tip-box" style="background:#e8ecf5; border-color:#99b;">
+    <strong>Why this works with any AI:</strong> This file is a single, self-contained HTML file with no dependencies — no frameworks, no build tools, no npm packages. Any AI that can read and write HTML can modify it. The structure is intentionally simple: a <code style="background:#dde; padding:0.1rem 0.2rem; border-radius:2px; font-size:0.8rem;">&lt;table class="matrix"&gt;</code> for rankings, <code style="background:#dde; padding:0.1rem 0.2rem; border-radius:2px; font-size:0.8rem;">.note-row</code> divs for card details. Any AI can pattern-match and replace the content.
   </div>
 </div>
 
 <!-- ================================================================ -->
-<!-- DEMO 1: THE STARTER PACK (all no-fee cards)                      -->
+<!-- DISCLAIMER                                                        -->
 <!-- ================================================================ -->
-<div class="demo-label">
-  <h3>Demo 1 — The Starter Pack</h3>
-  <p>Five no-annual-fee cards. Great for someone just getting into credit card rewards.</p>
-  <p><strong>Cards:</strong> Chase Freedom Flex · Citi Double Cash · Discover It · Capital One SavorOne · Wells Fargo Active Cash</p>
+<div class="how-to" style="border: 3px solid #cc0000; background: #fff5f5;">
+  <p style="font-size: 1.1rem; font-weight: 900; color: #cc0000; text-align: center; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+    We are not financial advisors. We do not recommend any credit cards.
+  </p>
+  <p style="font-size: 0.88rem; color: #600; text-align: center; line-height: 1.6;">
+    The example below uses <strong>fictional placeholder cards</strong> to demonstrate how the cheat sheet works.
+    This tool helps you organize the cards <strong>you already own</strong> — it does not suggest which cards to apply for.
+    Always do your own research and consult a licensed financial advisor before making credit decisions.
+  </p>
 </div>
 
-<div class="card-label">Demo 1 — Card 1</div>
+<!-- ================================================================ -->
+<!-- EXAMPLE                                                           -->
+<!-- ================================================================ -->
+<div class="demo-label">
+  <h3>Example — Sample Cheat Sheet</h3>
+  <p>This is what a completed cheat sheet looks like using five common cards. <strong>Replace these with your own cards.</strong></p>
+  <p><strong>Sample cards used:</strong> Chase Freedom Flex · Citi Double Cash · Discover It · Capital One SavorOne · Wells Fargo Active Cash</p>
+</div>
+
+<div class="card-label">Example — Card 1</div>
 <div class="foldable">
   <div class="half blue">
     <div class="card-header">
@@ -504,293 +558,6 @@
   </div>
 </div>
 
-<!-- ================================================================ -->
-<!-- DEMO 2: THE TRAVEL MAXIMIZER                                      -->
-<!-- ================================================================ -->
-<div class="demo-label">
-  <h3>Demo 2 — The Travel Maximizer</h3>
-  <p>Premium travel cards with high annual fees but massive perks. For frequent travelers.</p>
-  <p><strong>Cards:</strong> Chase Sapphire Reserve · Amex Gold · Capital One Venture X · Chase Freedom Flex · Discover It</p>
-</div>
-
-<div class="card-label">Demo 2 — Card 1</div>
-<div class="foldable">
-  <div class="half green">
-    <div class="card-header">
-      <div class="card-title">Best Card Per Purchase</div>
-      <div class="card-quarter">Q2 2026</div>
-    </div>
-    <div class="card-body">
-      <table class="matrix green-header">
-        <tr>
-          <th class="cat-col">Category</th>
-          <th class="card-col">#1 Best</th>
-          <th class="rate-col">Rate</th>
-          <th class="card-col">#2 Next</th>
-          <th class="rate-col">Rate</th>
-        </tr>
-        <tr class="seasonal">
-          <td class="cat">Dining ⚡</td>
-          <td class="c1">Discover It</td>
-          <td class="rt rt1">5%</td>
-          <td class="c2">Amex Gold</td>
-          <td class="rt rt2">4×</td>
-        </tr>
-        <tr class="seasonal">
-          <td class="cat">Home Imp ⚡</td>
-          <td class="c1">Discover It</td>
-          <td class="rt rt1">5%</td>
-          <td class="c2">Venture X</td>
-          <td class="rt rt2">2×</td>
-        </tr>
-        <tr>
-          <td class="cat">Groceries</td>
-          <td class="c1">Amex Gold</td>
-          <td class="rt rt1">4×</td>
-          <td class="c2">Freedom Flex</td>
-          <td class="rt rt2">1×</td>
-        </tr>
-        <tr>
-          <td class="cat">Dining</td>
-          <td class="c1">Amex Gold</td>
-          <td class="rt rt1">4×</td>
-          <td class="c2">CSR</td>
-          <td class="rt rt2">3×</td>
-        </tr>
-        <tr>
-          <td class="cat">Flights</td>
-          <td class="c1">CSR</td>
-          <td class="rt rt1">5–10×</td>
-          <td class="c2">Amex Gold</td>
-          <td class="rt rt2">3×</td>
-        </tr>
-        <tr>
-          <td class="cat">Hotels</td>
-          <td class="c1">Venture X</td>
-          <td class="rt rt1">10×</td>
-          <td class="c2">CSR</td>
-          <td class="rt rt2">3–10×</td>
-        </tr>
-        <tr>
-          <td class="cat">Car Rental</td>
-          <td class="c1">Venture X</td>
-          <td class="rt rt1">10×</td>
-          <td class="c2">CSR</td>
-          <td class="rt rt2">3×</td>
-        </tr>
-        <tr>
-          <td class="cat">Streaming</td>
-          <td class="c1">Freedom Flex</td>
-          <td class="rt rt1">3%</td>
-          <td class="c2">Venture X</td>
-          <td class="rt rt2">2×</td>
-        </tr>
-        <tr>
-          <td class="cat">Drugstore</td>
-          <td class="c1">Freedom Flex</td>
-          <td class="rt rt1">3%</td>
-          <td class="c2">Venture X</td>
-          <td class="rt rt2">2×</td>
-        </tr>
-        <tr>
-          <td class="cat">Catch-All</td>
-          <td class="c1">Venture X</td>
-          <td class="rt rt1">2×</td>
-          <td class="c2">CSR</td>
-          <td class="rt rt2">1×</td>
-        </tr>
-      </table>
-      <div class="daily-carry">
-        <div class="daily-carry-text">⚡ Q2 seasonal · DEFAULT: Venture X 2× everything · Rental cars → CSR (PRIMARY ins.)</div>
-      </div>
-    </div>
-    <div class="card-footer">CSR/Venture X portal rates are via their travel portals · Expires Jun 30 — update Jul 2026</div>
-  </div>
-
-  <div class="fold-line"></div>
-
-  <div class="half green-alt">
-    <div class="card-header">
-      <div class="card-title">Card Details</div>
-      <div class="card-quarter">Q2 2026</div>
-    </div>
-    <div class="notes-section">
-      <div class="note-row">
-        <div class="note-label">CSR</div>
-        <div class="note-value">10× Chase Travel · 3× dine/travel · 1× else · $300 travel credit · $550/yr</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">Amex Gold</div>
-        <div class="note-value">4× dine/groc · 3× flights · $10/mo Uber · $10/mo dining · $325/yr</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">Venture X</div>
-        <div class="note-value">10× hotel+car (portal) · 5× flights (portal) · 2× else · $300 travel credit · $395/yr</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">Freedom Flex</div>
-        <div class="note-value">5% rotating Q · 3% dine/drug/stream · 1% else · $0</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">Discover It</div>
-        <div class="note-value">5% rotating Q ($1,500 cap) · 1% else · $0</div>
-      </div>
-      <hr class="divider">
-      <div class="discover-note">
-        <div class="discover-note-text">DISCOVER Q2: 5% Restaurants + Home Improvement (Apr–Jun ≤$1,500) · CSR: Priority Pass lounge access</div>
-      </div>
-    </div>
-    <div class="card-footer">Transfer Chase/Cap1 pts to airlines for max value · Amex pts → airline partners</div>
-  </div>
-</div>
-
-<!-- ================================================================ -->
-<!-- DEMO 3: THE CASH BACK KING                                        -->
-<!-- ================================================================ -->
-<div class="demo-label">
-  <h3>Demo 3 — The Cash Back King</h3>
-  <p>Maximum cash back in every category. One small annual fee, rest are free.</p>
-  <p><strong>Cards:</strong> Blue Cash Preferred · Citi Custom Cash · Chase Freedom Flex · Wells Fargo Active Cash · Capital One SavorOne</p>
-</div>
-
-<div class="card-label">Demo 3 — Card 1</div>
-<div class="foldable">
-  <div class="half purple">
-    <div class="card-header">
-      <div class="card-title">Best Card Per Purchase</div>
-      <div class="card-quarter">Q2 2026</div>
-    </div>
-    <div class="card-body">
-      <table class="matrix purple-header">
-        <tr>
-          <th class="cat-col">Category</th>
-          <th class="card-col">#1 Best</th>
-          <th class="rate-col">Rate</th>
-          <th class="card-col">#2 Next</th>
-          <th class="rate-col">Rate</th>
-        </tr>
-        <tr>
-          <td class="cat">Groceries</td>
-          <td class="c1">Blue Cash Pref</td>
-          <td class="rt rt1">6%</td>
-          <td class="c2">SavorOne</td>
-          <td class="rt rt2">3%</td>
-        </tr>
-        <tr>
-          <td class="cat">Streaming</td>
-          <td class="c1">Blue Cash Pref</td>
-          <td class="rt rt1">6%</td>
-          <td class="c2">SavorOne</td>
-          <td class="rt rt2">3%</td>
-        </tr>
-        <tr>
-          <td class="cat">Dining</td>
-          <td class="c1">Custom Cash</td>
-          <td class="rt rt1">5%</td>
-          <td class="c2">SavorOne</td>
-          <td class="rt rt2">3%</td>
-        </tr>
-        <tr>
-          <td class="cat">Gas</td>
-          <td class="c1">Custom Cash</td>
-          <td class="rt rt1">5%</td>
-          <td class="c2">Blue Cash Pref</td>
-          <td class="rt rt2">3%</td>
-        </tr>
-        <tr>
-          <td class="cat">Transit</td>
-          <td class="c1">Blue Cash Pref</td>
-          <td class="rt rt1">3%</td>
-          <td class="c2">WF Active Cash</td>
-          <td class="rt rt2">2%</td>
-        </tr>
-        <tr>
-          <td class="cat">Entertain.</td>
-          <td class="c1">SavorOne</td>
-          <td class="rt rt1">3%</td>
-          <td class="c2">WF Active Cash</td>
-          <td class="rt rt2">2%</td>
-        </tr>
-        <tr>
-          <td class="cat">Drugstore</td>
-          <td class="c1">Freedom Flex</td>
-          <td class="rt rt1">3%</td>
-          <td class="c2">WF Active Cash</td>
-          <td class="rt rt2">2%</td>
-        </tr>
-        <tr class="seasonal">
-          <td class="cat">Dining ⚡</td>
-          <td class="c1">Freedom Flex</td>
-          <td class="rt rt1">5%</td>
-          <td class="c2">Custom Cash</td>
-          <td class="rt rt2">5%</td>
-        </tr>
-        <tr>
-          <td class="cat">Travel</td>
-          <td class="c1">Freedom Flex</td>
-          <td class="rt rt1">5%</td>
-          <td class="c2">WF Active Cash</td>
-          <td class="rt rt2">2%</td>
-        </tr>
-        <tr>
-          <td class="cat">Catch-All</td>
-          <td class="c1">WF Active Cash</td>
-          <td class="rt rt1">2%</td>
-          <td class="c2">SavorOne</td>
-          <td class="rt rt2">1%</td>
-        </tr>
-      </table>
-      <div class="daily-carry">
-        <div class="daily-carry-text">⚡ Q2 Freedom Flex rotating · DEFAULT: WF Active Cash 2% · Custom Cash: use for ONE top category only</div>
-      </div>
-    </div>
-    <div class="card-footer">Blue Cash Pref grocery 6% cap: $6,000/yr · Custom Cash 5% cap: $500/mo · Update Jul 2026</div>
-  </div>
-
-  <div class="fold-line"></div>
-
-  <div class="half purple-alt">
-    <div class="card-header">
-      <div class="card-title">Card Details</div>
-      <div class="card-quarter">Q2 2026</div>
-    </div>
-    <div class="notes-section">
-      <div class="note-row">
-        <div class="note-label">Blue Cash Prf</div>
-        <div class="note-value">6% groc ($6k cap) · 6% streaming · 3% gas/transit · 1% else · $95/yr</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">Custom Cash</div>
-        <div class="note-value">5% top spend category ($500/mo cap, auto-selected) · 1% else · $0</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">Freedom Flex</div>
-        <div class="note-value">5% rotating Q · 5% Chase Travel · 3% dine/drug · 1% else · $0</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">WF Active</div>
-        <div class="note-value">2% flat · Cell phone prot. $600 · $0</div>
-      </div>
-      <hr class="divider">
-      <div class="note-row">
-        <div class="note-label">SavorOne</div>
-        <div class="note-value">3% dine/entertain/groc/stream · No FTF · Ext. warranty · $0</div>
-      </div>
-      <hr class="divider">
-      <div class="discover-note">
-        <div class="discover-note-text">CUSTOM CASH TIP: Only put ONE category on this card — it auto-picks your highest. Use it for dining OR gas, never both.</div>
-      </div>
-    </div>
-    <div class="card-footer">Only Blue Cash Preferred has an annual fee ($95) — all others $0</div>
-  </div>
-</div>
 
 </body>
 </html>
